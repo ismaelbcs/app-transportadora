@@ -263,8 +263,8 @@ const pdfStyles = StyleSheet.create({
   }
 });
 
-// 2. Componente del Documento PDF Dinámico
-const CierrePDFDocument = ({ data, tipo }) => {
+// 2. Componente del Documento PDF Dinámico (100% Vectorial y Texto Seleccionable)
+const CierrePDFDocument = ({ data, tipo, logoSrc }) => {
   const isGeneral = tipo === 'general';
   const isCC = tipo === 'callcenter';
   const isGastos = tipo === 'gastos';
@@ -278,14 +278,30 @@ const CierrePDFDocument = ({ data, tipo }) => {
   return (
     <Document>
       <Page size="LETTER" style={pdfStyles.page}>
-        {/* Cabecera del Documento */}
-        <View style={pdfStyles.header}>
-          <Text style={pdfStyles.title}>
-            Reporte Financiero: {isGeneral ? 'Ingresos Base General' : isCC ? 'Ingresos Call Center' : 'Egresos Gastos de Flota'}
-          </Text>
-          <Text style={pdfStyles.meta}>
-            Fecha de exportación: {new Date().toLocaleDateString()} | Registros encontrados: {data.length}
-          </Text>
+        {/* Cabecera del Documento con Logo e Identidad 100% Vectorial */}
+        <View style={[pdfStyles.header, { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }]}>
+          <View>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
+              {logoSrc ? (
+                <PdfImage src={logoSrc} style={{ width: 76, height: 42, objectFit: 'contain', marginRight: 8 }} />
+              ) : null}
+              <View style={{ justifyContent: 'center' }}>
+                <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
+                  <Text style={{ fontSize: 16, fontFamily: 'Helvetica-Bold', color: '#000000', lineHeight: 1.05 }}>Cabo </Text>
+                  <Text style={{ fontSize: 16, fontFamily: 'Helvetica-Bold', color: '#B2BFD0', lineHeight: 1.05 }}>Private</Text>
+                </View>
+                <Text style={{ fontSize: 14, fontFamily: 'Helvetica-Bold', color: '#B2BFD0', lineHeight: 1.08, marginTop: 1 }}>
+                  Transportation
+                </Text>
+              </View>
+            </View>
+            <Text style={[pdfStyles.title, { fontSize: 13, color: '#0f172a' }]}>
+              Reporte Financiero: {isGeneral ? 'Ingresos Base General' : isCC ? 'Ingresos Call Center' : 'Egresos Gastos de Flota'}
+            </Text>
+            <Text style={pdfStyles.meta}>
+              Fecha de exportación: {new Date().toLocaleDateString()} | Registros encontrados: {data.length}
+            </Text>
+          </View>
         </View>
 
         {/* Estructura de la Tabla */}
@@ -389,12 +405,23 @@ const CierrePDFDocument = ({ data, tipo }) => {
   );
 };
 
-// 3. Documento PDF Nativo Vectorial para el Letrero de Bienvenida (A4 Horizontal)
+// 3. Documento PDF Nativo Vectorial para el Letrero de Bienvenida (A4 Horizontal - 100% Texto Real Seleccionable)
 const LetreroPDFDocument = ({ item, logoSrc }) => (
   <Document>
-    <Page size="A4" orientation="landscape" style={{ backgroundColor: '#ffffff', paddingVertical: 28, paddingHorizontal: 40, flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center' }}>
-      <View style={{ width: '100%', alignItems: 'center', marginTop: 4 }}>
-        <PdfImage src={logoSrc} style={{ width: 650, height: 165, objectFit: 'contain' }} />
+    <Page size="A4" orientation="landscape" style={{ backgroundColor: '#ffffff', paddingVertical: 24, paddingHorizontal: 40, flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center' }}>
+      <View style={{ width: '100%', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginTop: 4 }}>
+        {logoSrc ? (
+          <PdfImage src={logoSrc} style={{ width: 320, height: 175, objectFit: 'contain', marginRight: 16 }} />
+        ) : null}
+        <View style={{ justifyContent: 'center' }}>
+          <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
+            <Text style={{ fontSize: 68, fontFamily: 'Helvetica-Bold', color: '#000000', lineHeight: 1.05 }}>Cabo </Text>
+            <Text style={{ fontSize: 68, fontFamily: 'Helvetica-Bold', color: '#B2BFD0', lineHeight: 1.05 }}>Private</Text>
+          </View>
+          <Text style={{ fontSize: 60, fontFamily: 'Helvetica-Bold', color: '#B2BFD0', lineHeight: 1.08, marginTop: 4 }}>
+            Transportation
+          </Text>
+        </View>
       </View>
       <View style={{ width: '100%', alignItems: 'center', justifyContent: 'center', flexGrow: 1, paddingHorizontal: 10 }}>
         <Text style={{ fontSize: 88, fontFamily: 'Helvetica-Bold', color: '#000000', textTransform: 'uppercase', textAlign: 'center', lineHeight: 1.05 }}>
@@ -466,18 +493,25 @@ const TicketPDFDocument = ({ data, lang = 'EN', logoSrc }) => {
     <Document>
       <Page size="LETTER" style={{ backgroundColor: '#ffffff', padding: 32, fontFamily: 'Helvetica', color: '#1e293b' }}>
         <View style={{ borderWidth: 1, borderColor: '#94a3b8' }}>
-          {/* ENCABEZADO CON LOGO CABO PRIVATE TRANSPORTATION */}
+          {/* ENCABEZADO CON LOGO ICONO + TEXTO VECTORIAL 100% SELECCIONABLE "Cabo Private Transportation" */}
           <View style={{ borderBottomWidth: 2, borderBottomColor: '#0f172a', padding: 20, backgroundColor: '#ffffff' }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
               <View style={{ width: '64%' }}>
-                {logoSrc ? (
-                  <PdfImage src={logoSrc} style={{ width: 250, height: 64, objectFit: 'contain' }} />
-                ) : (
-                  <Text style={{ fontSize: 18, fontFamily: 'Helvetica-Bold', color: '#0f172a' }}>
-                    CABO PRIVATE TRANSPORTATION
-                  </Text>
-                )}
-                <Text style={{ fontSize: 10.5, fontFamily: 'Helvetica-Bold', color: '#334155', textTransform: 'uppercase', marginTop: 6 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 4 }}>
+                  {logoSrc ? (
+                    <PdfImage src={logoSrc} style={{ width: 92, height: 50, objectFit: 'contain', marginRight: 8 }} />
+                  ) : null}
+                  <View style={{ justifyContent: 'center' }}>
+                    <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
+                      <Text style={{ fontSize: 19, fontFamily: 'Helvetica-Bold', color: '#000000', lineHeight: 1.05 }}>Cabo </Text>
+                      <Text style={{ fontSize: 19, fontFamily: 'Helvetica-Bold', color: '#B2BFD0', lineHeight: 1.05 }}>Private</Text>
+                    </View>
+                    <Text style={{ fontSize: 17, fontFamily: 'Helvetica-Bold', color: '#B2BFD0', lineHeight: 1.08, marginTop: 1 }}>
+                      Transportation
+                    </Text>
+                  </View>
+                </View>
+                <Text style={{ fontSize: 10.5, fontFamily: 'Helvetica-Bold', color: '#334155', textTransform: 'uppercase', marginTop: 4 }}>
                   {isEN ? 'PRIVATE TRANSPORTATION TICKET' : 'BOLETO DE TRANSPORTE PRIVADO'}
                 </Text>
               </View>
@@ -1719,53 +1753,7 @@ export default function App() {
   };
 
   const descargarCierrePDF = async () => {
-    const element = document.getElementById('cierre-container');
-    if (!element) {
-      alert('No se encontró la tabla de cierre');
-      return;
-    }
-
-    try {
-      showToast('Generando PDF de Cierre...');
-      const canvas = await window.html2canvas(element, {
-        scale: 2,
-        useCORS: true,
-        // AQUÍ ESTÁ LA MAGIA PARA EVITAR EL TEXTO CORTADO
-        onclone: (clonedDoc) => {
-          const inputs = clonedDoc.querySelectorAll('input');
-          inputs.forEach(input => {
-            const span = clonedDoc.createElement('span');
-            // Copiamos el valor que tenía el input
-            span.innerText = input.value || input.placeholder;
-            // Le pasamos las mismas clases de diseño (negritas, verde, etc.)
-            span.className = input.className;
-            // Nos aseguramos de que no tenga bordes raros en el PDF
-            span.style.border = 'none';
-            span.style.display = 'inline-block';
-            span.style.paddingBottom = '4px'; // Un poco de aire para que no se corte
-            // Reemplazamos el input por el texto solo para la foto
-            input.parentNode.replaceChild(span, input);
-          });
-        }
-      });
-      const imgData = canvas.toDataURL('image/png');
-
-      // Creamos el documento PDF
-      const pdf = new window.jspdf.jsPDF('p', 'mm', 'a4');
-      const pdfWidth = pdf.internal.pageSize.getWidth();
-      const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
-
-      pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
-
-      const fecha = new Date().toISOString().split('T')[0];
-      const nombreArchivo = `Cierre_${cierreFilters.vehiculo || 'General'}_${fecha}.pdf`;
-
-      pdf.save(nombreArchivo);
-      showToast('PDF descargado correctamente');
-    } catch (error) {
-      console.error("Error al generar PDF:", error);
-      showToast('Error al generar el PDF', 'error');
-    }
+    await exportarCierrePDF();
   };
 
   const saveRollUpdates = async () => {
@@ -2435,9 +2423,9 @@ export default function App() {
   };
 
   const generateWelcomeSign = async (item) => {
-    showToast('Generando letrero en PDF Natural...');
+    showToast('Generando letrero en PDF 100% Real...');
     try {
-      const logoSrc = `${window.location.origin}/logo-letrero.jpg`;
+      const logoSrc = `${window.location.origin}/logo-cabo-icono.png`;
       const pdfBlob = await pdf(<LetreroPDFDocument item={item} logoSrc={logoSrc} />).toBlob();
       const filename = `Letrero_${(item.nombre || 'Pasajero').trim()}_${(item.apellido || '').trim()}.pdf`.replace(/\s+/g, '_');
       const file = new File([pdfBlob], filename, { type: 'application/pdf' });
@@ -2464,14 +2452,14 @@ export default function App() {
           filename,
           title: `Letrero ${item.nombre || ''} ${item.apellido || ''}`.trim(),
           text: `Letrero de bienvenida: ${item.nombre || ''} ${item.apellido || ''}`.trim(),
-          previewUrl: '/logo-letrero.jpg',
-          tipo: 'Letrero (PDF Natural)'
+          previewUrl: null,
+          tipo: 'Letrero (PDF 100% Real)'
         });
         return;
       }
 
       guardarArchivoPNG(pdfBlob, filename);
-      showToast('Letrero PDF Natural descargado');
+      showToast('Letrero PDF 100% Real descargado');
     } catch (e) {
       console.error('Error generando Letrero PDF Natural:', e);
       showToast('Error generando Letrero PDF', 'error');
@@ -2480,7 +2468,7 @@ export default function App() {
 
   const shareTicketMobile = async (formato = 'PDF') => {
     if (!ticketDataToPrint) return showToast('Preparando ticket...', 'error');
-    showToast('Generando Ticket en PDF Natural completo...');
+    showToast('Generando Ticket en PDF 100% Real y Nítido...');
 
     try {
       const numeroReserva = (ticketDataToPrint?.reserva || ticketDataToPrint?.folio || (ticketDataToPrint?.id ? String(ticketDataToPrint.id).slice(-5) : "00000")).toString().trim().replace(/[/\\?%*:|"<>]/g, '_');
@@ -2488,7 +2476,7 @@ export default function App() {
 
       if (formato === 'PDF') {
         // Generamos PDF 100% Nativo Vectorial completo (sin recortes ni capturas de pantalla)
-        const logoSrc = `${window.location.origin}/logo-letrero.jpg`;
+        const logoSrc = `${window.location.origin}/logo-cabo-icono.png`;
         const pdfBlob = await pdf(<TicketPDFDocument data={ticketDataToPrint} lang={ticketLang} logoSrc={logoSrc} />).toBlob();
         const filename = `TICKET-${numeroReserva}.pdf`;
         const file = new File([pdfBlob], filename, { type: 'application/pdf' });
@@ -2753,8 +2741,9 @@ export default function App() {
     showToast('Generando documento PDF digital...', 'info');
 
     try {
-      // 2. Compilamos el componente PDF en un archivo nativo
-      const docInstancia = <CierrePDFDocument data={dataFiltrada} tipo={cierreFiltroTipo} />;
+      // 2. Compilamos el componente PDF en un archivo nativo 100% vectorial
+      const logoSrc = `${window.location.origin}/logo-cabo-icono.png`;
+      const docInstancia = <CierrePDFDocument data={dataFiltrada} tipo={cierreFiltroTipo} logoSrc={logoSrc} />;
       const blobPDF = await pdf(docInstancia).toBlob();
 
       // 3. Generamos la descarga automática
@@ -5809,19 +5798,12 @@ export default function App() {
               🔄 Cambiar a {ticketLang === 'EN' ? 'Español' : 'English'}
             </button>
 
-            {/* BOTÓN ENVIAR POR WHATSAPP / COMPARTIR (Envía el PDF Natural 100% Completo) */}
+            {/* BOTÓN ENVIAR POR WHATSAPP / COMPARTIR (Envía el PDF 100% Real Vectorial con texto seleccionable) */}
             <button
               onClick={() => shareTicketMobile('PDF')}
               className="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-xl shadow-md flex items-center gap-2 text-sm transition-colors"
             >
               <Send size={16} /> Enviar PDF por WhatsApp
-            </button>
-
-            <button
-              onClick={() => shareTicketMobile('PNG')}
-              className="bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2 px-4 rounded-xl shadow-md flex items-center gap-2 text-sm transition-colors"
-            >
-              🖼️ Enviar Imagen
             </button>
 
             <button
@@ -5833,12 +5815,12 @@ export default function App() {
                 }
 
                 try {
-                  showToast('Descargando Ticket en PDF Natural...');
+                  showToast('Descargando Ticket en PDF 100% Real...');
                   const numeroReserva = (ticketDataToPrint?.reserva || ticketDataToPrint?.folio || (ticketDataToPrint?.id ? String(ticketDataToPrint.id).slice(-5) : "00000")).toString().trim().replace(/[/\\?%*:|"<>]/g, '_');
-                  const logoSrc = `${window.location.origin}/logo-letrero.jpg`;
+                  const logoSrc = `${window.location.origin}/logo-cabo-icono.png`;
                   const pdfBlob = await pdf(<TicketPDFDocument data={ticketDataToPrint} lang={ticketLang} logoSrc={logoSrc} />).toBlob();
                   guardarArchivoPNG(pdfBlob, `TICKET-${numeroReserva}.pdf`);
-                  showToast('Ticket PDF Natural descargado');
+                  showToast('Ticket PDF 100% Real descargado');
                 } catch (e) {
                   console.error(e);
                   window.print();
@@ -5846,7 +5828,7 @@ export default function App() {
               }}
               className="bg-slate-900 hover:bg-slate-800 text-white font-bold py-2 px-4 rounded-xl shadow-md flex items-center gap-2 text-sm transition-colors"
             >
-              🖨️ Descargar / Imprimir PDF
+              🖨️ Descargar PDF 100% Real
             </button>
             {/* BOTÓN REGRESAR AL MENÚ */}
             <button
@@ -5866,11 +5848,22 @@ export default function App() {
               <div className="bg-white text-slate-900 p-6 border-b-2 border-slate-900">
                 <div className="flex justify-between items-center gap-4">
                   <div>
-                    <img
-                      src="/logo-letrero.jpg"
-                      alt="Cabo Private Transportation"
-                      className="h-14 sm:h-16 w-auto object-contain"
-                    />
+                    <div className="flex items-center gap-2.5">
+                      <img
+                        src="/logo-cabo-icono.png"
+                        alt="Cabo Private Transportation"
+                        className="h-12 sm:h-14 w-auto object-contain"
+                      />
+                      <div className="leading-none">
+                        <div className="text-xl sm:text-2xl font-extrabold tracking-tight">
+                          <span className="text-black">Cabo </span>
+                          <span style={{ color: '#B2BFD0' }}>Private</span>
+                        </div>
+                        <div className="text-lg sm:text-xl font-extrabold tracking-tight mt-0.5" style={{ color: '#B2BFD0' }}>
+                          Transportation
+                        </div>
+                      </div>
+                    </div>
                     <h2 className="text-xs font-bold text-slate-600 mt-1.5 uppercase tracking-wide">
                       {ticketLang === 'EN' ? 'PRIVATE TRANSPORTATION TICKET' : 'BOLETO DE TRANSPORTE PRIVADO'}
                     </h2>

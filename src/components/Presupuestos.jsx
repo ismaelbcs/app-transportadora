@@ -50,15 +50,24 @@ const PresupuestoPDFDocument = ({ cotizacion, idioma, formatearMetodoPago, logoS
     <Document>
       <Page size="LETTER" style={{ backgroundColor: '#ffffff', padding: 28, fontFamily: 'Helvetica', color: '#0f172a' }}>
         <View style={{ borderWidth: 1, borderColor: '#94a3b8' }}>
-          {/* ENCABEZADO CON LOGO CABO PRIVATE TRANSPORTATION */}
+          {/* ENCABEZADO CON LOGO ICONO + TEXTO VECTORIAL 100% SELECCIONABLE "Cabo Private Transportation" */}
           <View style={{ backgroundColor: '#ffffff', borderBottomWidth: 2, borderBottomColor: '#0f172a', padding: 18, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
             <View style={{ width: '62%' }}>
-              {logoSrc ? (
-                <PdfImage src={logoSrc} style={{ width: 250, height: 64, objectFit: 'contain' }} />
-              ) : (
-                <Text style={{ color: '#0f172a', fontSize: 18, fontFamily: 'Helvetica-Bold' }}>CABO PRIVATE TRANSPORTATION</Text>
-              )}
-              <Text style={{ color: '#0f172a', fontSize: 12.5, fontFamily: 'Helvetica-Bold', marginTop: 6 }}>{tituloPrincipal}</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 4 }}>
+                {logoSrc ? (
+                  <PdfImage src={logoSrc} style={{ width: 92, height: 50, objectFit: 'contain', marginRight: 8 }} />
+                ) : null}
+                <View style={{ justifyContent: 'center' }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
+                    <Text style={{ fontSize: 19, fontFamily: 'Helvetica-Bold', color: '#000000', lineHeight: 1.05 }}>Cabo </Text>
+                    <Text style={{ fontSize: 19, fontFamily: 'Helvetica-Bold', color: '#B2BFD0', lineHeight: 1.05 }}>Private</Text>
+                  </View>
+                  <Text style={{ fontSize: 17, fontFamily: 'Helvetica-Bold', color: '#B2BFD0', lineHeight: 1.08, marginTop: 1 }}>
+                    Transportation
+                  </Text>
+                </View>
+              </View>
+              <Text style={{ color: '#0f172a', fontSize: 12.5, fontFamily: 'Helvetica-Bold', marginTop: 4 }}>{tituloPrincipal}</Text>
               <Text style={{ color: '#475569', fontSize: 8.5, marginTop: 2 }}>{subtituloSeguro}</Text>
             </View>
             <View style={{ width: '38%', alignItems: 'flex-end' }}>
@@ -1459,8 +1468,8 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
       const textoCompartir = `${esVentaDoc ? 'Ticket de Venta' : 'Presupuesto de Transporte'} ${numFolio} - ${cotizActual.nombreCliente || 'Ballard Tour Services'}`;
 
       if (formato === 'PDF') {
-        // PDF 100% Nativo Vectorial completo sin recortes
-        const logoSrc = `${window.location.origin}/logo-letrero.jpg`;
+        // PDF 100% Nativo Vectorial completo sin recortes y con texto 100% seleccionable
+        const logoSrc = `${window.location.origin}/logo-cabo-icono.png`;
         const pdfBlob = await pdf(
           <PresupuestoPDFDocument
             cotizacion={cotizActual}
@@ -1573,7 +1582,7 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
       const numFolio = cotizActual.numeroTicket || cotizActual.folio;
       const filename = `${prefijoDoc}_${numFolio}_${nombreLimpio}.pdf`;
 
-      const logoSrc = `${window.location.origin}/logo-letrero.jpg`;
+      const logoSrc = `${window.location.origin}/logo-cabo-icono.png`;
       const pdfBlob = await pdf(
         <PresupuestoPDFDocument
           cotizacion={cotizActual}
@@ -3140,24 +3149,14 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
 
               <div className="flex flex-wrap items-center gap-2">
 
-                {/* BOTÓN ENVIAR POR WHATSAPP (PDF NATURAL COMPLETO) */}
+                {/* BOTÓN ENVIAR POR WHATSAPP (PDF NATURAL 100% REAL Y SELECCIONABLE) */}
                 <button
                   onClick={() => handleCompartirPresupuestoWhatsApp('PDF')}
                   className="bg-slate-900 hover:bg-slate-800 text-white font-bold py-2 px-3 rounded-xl text-xs flex items-center gap-1.5 shadow-sm transition-colors"
-                  title="Enviar presupuesto como PDF Natural completo por WhatsApp"
+                  title="Enviar presupuesto como PDF 100% real y nítido (texto seleccionable) por WhatsApp"
                 >
                   <Send size={14} />
                   Enviar PDF por WhatsApp
-                </button>
-
-                {/* BOTÓN ENVIAR IMAGEN */}
-                <button
-                  onClick={() => handleCompartirPresupuestoWhatsApp('PNG')}
-                  className="bg-white hover:bg-slate-100 text-slate-800 font-bold py-2 px-3 rounded-xl text-xs flex items-center gap-1.5 border border-slate-300 transition-colors"
-                  title="Enviar presupuesto como imagen por WhatsApp"
-                >
-                  <FileText size={14} />
-                  Enviar Imagen
                 </button>
 
                 {/* BOTÓN COPIAR AL PORTAPAPELES */}
@@ -3174,10 +3173,10 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                 <button
                   onClick={() => handleExportarPDFNativo()}
                   className="bg-slate-800 hover:bg-slate-950 text-white font-bold py-2 px-4 rounded-xl text-xs flex items-center gap-2 shadow-sm transition-colors"
-                  title="Guardar como PDF Nativo vectorial, texto seleccionable y completo sin cortes"
+                  title="Guardar como PDF 100% real y vectorial (todas las letras se pueden seleccionar y se ven nítidas)"
                 >
                   <Download size={15} />
-                  Guardar en PDF Nativo
+                  Descargar PDF 100% Real
                 </button>
               </div>
             </div>
@@ -3202,11 +3201,22 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                   <tbody>
                     <tr>
                       <td style={{ padding: '18px 24px', width: '62%', verticalAlign: 'middle', border: 'none' }}>
-                        <img
-                          src="/logo-letrero.jpg"
-                          alt="Cabo Private Transportation"
-                          style={{ height: '64px', width: 'auto', objectFit: 'contain', display: 'block', marginBottom: '6px' }}
-                        />
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
+                          <img
+                            src="/logo-cabo-icono.png"
+                            alt="Cabo Private Transportation"
+                            style={{ height: '58px', width: 'auto', objectFit: 'contain', display: 'block' }}
+                          />
+                          <div style={{ lineHeight: 1.05, fontFamily: "'Segoe UI', Roboto, Arial, sans-serif" }}>
+                            <div style={{ fontSize: '23px', fontWeight: 800, letterSpacing: '-0.3px' }}>
+                              <span style={{ color: '#000000' }}>Cabo </span>
+                              <span style={{ color: '#B2BFD0' }}>Private</span>
+                            </div>
+                            <div style={{ fontSize: '20.5px', fontWeight: 800, color: '#B2BFD0', letterSpacing: '-0.2px', marginTop: '2px' }}>
+                              Transportation
+                            </div>
+                          </div>
+                        </div>
                         <h2 style={{ margin: '4px 0 2px 0', fontSize: '15px', color: '#0f172a', fontWeight: 700 }}>{t.tituloPrincipal}</h2>
                         <p style={{ margin: 0, fontSize: '11.5px', color: '#475569' }}>{t.subtituloSeguro}</p>
                       </td>
