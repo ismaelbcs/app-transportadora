@@ -681,6 +681,7 @@ export default function App() {
   const [services, setServices] = useState([]);
   const [currentService, setCurrentService] = useState(initialServiceState);
   const [activeTab, setActiveTab] = useState('form');
+  const [presupuestosNavKey, setPresupuestosNavKey] = useState(0);
   const [ticketDataToPrint, setTicketDataToPrint] = useState(null);
   const [ticketLang, setTicketLang] = useState('EN');
   const [serviceDetailModal, setServiceDetailModal] = useState(null);
@@ -3028,7 +3029,7 @@ export default function App() {
 
             {(userProfile?.rol === 'admin' || userProfile?.permisos?.vistas?.presupuestos !== false) && (
               <button
-                onClick={() => { setActiveTab('presupuestos'); if (window.innerWidth <= 768) setIsSidebarOpen(false); }}
+                onClick={() => { setActiveTab('presupuestos'); setPresupuestosNavKey(k => k + 1); if (window.innerWidth <= 768) setIsSidebarOpen(false); }}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium transition-colors border-l-4 ${activeTab === 'presupuestos' ? 'bg-slate-800 text-white border-slate-200 font-semibold' : 'border-transparent text-slate-300 hover:bg-slate-800/60 hover:text-white'}`}
               >
                 <FileText size={18} /> Presupuestos
@@ -5218,6 +5219,7 @@ export default function App() {
 
           {activeTab === 'presupuestos' && (
             <Presupuestos
+              key={presupuestosNavKey}
               services={services}
               LISTA_HOTELES={listaHotelesCompleta}
               onAgregarNuevoHotel={handleAgregarNuevoHotel}
