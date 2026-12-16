@@ -53,15 +53,24 @@ const PresupuestoPDFDocument = ({ cotizacion, idioma, formatearMetodoPago, logoS
     <Document>
       <Page size="LETTER" style={{ backgroundColor: '#ffffff', padding: 28, fontFamily: 'Helvetica', color: '#0f172a' }}>
         <View style={{ borderWidth: 1, borderColor: '#94a3b8' }}>
-          {/* ENCABEZADO CON LOGO CABO PRIVATE TRANSPORTATION */}
+          {/* ENCABEZADO CON LOGO ICONO + TEXTO VECTORIAL 100% SELECCIONABLE "Cabo Private Transportation" */}
           <View style={{ backgroundColor: '#ffffff', borderBottomWidth: 2, borderBottomColor: '#0f172a', padding: 18, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
             <View style={{ width: '62%' }}>
-              {logoSrc ? (
-                <PdfImage src={logoSrc} style={{ width: 250, height: 64, objectFit: 'contain' }} />
-              ) : (
-                <Text style={{ color: '#0f172a', fontSize: 18, fontFamily: 'Helvetica-Bold' }}>CABO PRIVATE TRANSPORTATION</Text>
-              )}
-              <Text style={{ color: '#0f172a', fontSize: 12.5, fontFamily: 'Helvetica-Bold', marginTop: 6 }}>{tituloPrincipal}</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 4 }}>
+                {logoSrc ? (
+                  <PdfImage src={logoSrc} style={{ width: 92, height: 50, objectFit: 'contain', marginRight: 8 }} />
+                ) : null}
+                <View style={{ justifyContent: 'center' }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
+                    <Text style={{ fontSize: 19, fontFamily: 'Helvetica-Bold', color: '#000000', lineHeight: 1.05 }}>Cabo </Text>
+                    <Text style={{ fontSize: 19, fontFamily: 'Helvetica-Bold', color: '#B2BFD0', lineHeight: 1.05 }}>Private</Text>
+                  </View>
+                  <Text style={{ fontSize: 17, fontFamily: 'Helvetica-Bold', color: '#B2BFD0', lineHeight: 1.08, marginTop: 1 }}>
+                    Transportation
+                  </Text>
+                </View>
+              </View>
+              <Text style={{ color: '#0f172a', fontSize: 12.5, fontFamily: 'Helvetica-Bold', marginTop: 4 }}>{tituloPrincipal}</Text>
               <Text style={{ color: '#475569', fontSize: 8.5, marginTop: 2 }}>{subtituloSeguro}</Text>
             </View>
             <View style={{ width: '38%', alignItems: 'flex-end' }}>
@@ -414,8 +423,9 @@ export default function Presupuestos({
   tipoCambioDolar = '',
   setTipoCambioDolar
 }) {
-  // Pestaña interna: 'editor' | 'historial'
-  const [activeSubTab, setActiveSubTab] = useState('editor');
+  // Pestaña interna: 'menu' | 'editor' | 'historial'
+  const [activeSubTab, setActiveSubTab] = useState('menu');
+  const [pasoActual, setPasoActual] = useState(1);
   const [mostrarAgregarHotelCotiz, setMostrarAgregarHotelCotiz] = useState(false);
   const [nuevoHotelNombreCotiz, setNuevoHotelNombreCotiz] = useState('');
   const [nuevoHotelZonaCotiz, setNuevoHotelZonaCotiz] = useState(1);
@@ -1380,6 +1390,7 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
       ]
     });
     setActiveSubTab('editor');
+    setPasoActual(1);
     if (showToast) showToast(`Formulario listo (${nuevoFolioQT})`, 'success');
   };
 
@@ -1397,6 +1408,7 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
     if (cotiz.idiomaGuardado) {
       setIdioma(cotiz.idiomaGuardado);
     }
+    setPasoActual(1);
     setActiveSubTab('editor');
     if (showToast) showToast(`Cotización ${cotiz.folio} cargada en el editor`, 'success');
   };
@@ -1472,12 +1484,55 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
     if (showToast) showToast('Archivo descargado en tu dispositivo', 'success');
   };
 
+  // Guardar automáticamente en historial (local + Supabase) y reservar folio consecutivo al exportar PDF
+  const guardarCotizacionAutomatica = (cotizParam = null) => {
+    const base = cotizParam || cotizacion;
+    let folioActual = base.folio;
+    if (!folioActual || (!folioActual.startsWith('QT-') && !folioActual.startsWith('TCK-') && !folioActual.startsWith('BTS'))) {
+      folioActual = calcularSiguienteFolioQT(historialCotizaciones);
+    }
+
+    const matchQT = String(folioActual).match(/QT-(\d+)/i);
+    if (matchQT) {
+      const n = parseInt(matchQT[1], 10);
+      if (!isNaN(n)) {
+        try {
+          const prevMax = parseInt(localStorage.getItem('ballard_ultimo_folio_qt') || '99', 10) || 99;
+          if (n > prevMax) localStorage.setItem('ballard_ultimo_folio_qt', n.toString());
+        } catch (e) {}
+      }
+    }
+
+    const cotizGuardada = {
+      ...base,
+      folio: folioActual,
+      fechaGuardado: new Date().toISOString(),
+      idiomaGuardado: base.idiomaGuardado || idioma
+    };
+
+    if (!cotizParam || cotizParam.id === cotizacion.id) {
+      setCotizacion(cotizGuardada);
+    }
+
+    const indexExistente = historialCotizaciones.findIndex(c => c.id === cotizGuardada.id);
+    let nuevoHistorial;
+    if (indexExistente >= 0) {
+      nuevoHistorial = [...historialCotizaciones];
+      nuevoHistorial[indexExistente] = cotizGuardada;
+    } else {
+      nuevoHistorial = [cotizGuardada, ...historialCotizaciones];
+    }
+
+    guardarEnStorage(nuevoHistorial, cotizGuardada);
+    return cotizGuardada;
+  };
+
   // Enviar o compartir presupuesto por WhatsApp (PDF Natural Vectorial o Imagen PNG)
   const handleCompartirPresupuestoWhatsApp = async (formato = 'PDF', cotizParam = null) => {
-    const cotizActual = cotizParam || cotizacion;
+    const cotizActual = formato === 'PDF' ? guardarCotizacionAutomatica(cotizParam) : (cotizParam || cotizacion);
     const idiomaActual = cotizActual.idiomaGuardado || idioma;
 
-    if (showToast) showToast('Generando PDF Natural completo para WhatsApp...', 'info');
+    if (showToast) showToast('Guardando en historial y generando PDF...', 'info');
 
     try {
       const esVentaDoc = cotizActual.tipoDocumento === 'VENTA' || cotizActual.estado === 'VENTA';
@@ -1488,8 +1543,8 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
       const textoCompartir = `${esVentaDoc ? 'Ticket de Venta' : 'Presupuesto de Transporte'} ${numFolio} - ${cotizActual.nombreCliente || 'Ballard Tour Services'}`;
 
       if (formato === 'PDF') {
-        // PDF 100% Nativo Vectorial completo sin recortes
-        const logoSrc = `${window.location.origin}/logo-letrero.jpg`;
+        // PDF 100% Nativo Vectorial completo sin recortes y con texto 100% seleccionable
+        const logoSrc = `${window.location.origin}/logo-cabo-icono.png`;
         const pdfBlob = await pdf(
           <PresupuestoPDFDocument
             cotizacion={cotizActual}
@@ -1583,26 +1638,26 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
     }
   };
 
-  // Exportar a PDF Nativo Vectorial (100% texto seleccionable, sin cortes y con toda la información completa)
+  // Exportar a PDF Nativo Vectorial (100% texto seleccionable, guarda automáticamente en historial y comparte en móvil / descarga en PC)
   const handleExportarPDFNativo = async (cotizParam = null) => {
-    const cotizActual = cotizParam || cotizacion;
+    const cotizActual = guardarCotizacionAutomatica(cotizParam);
     const idiomaActual = cotizActual.idiomaGuardado || idioma;
 
-    // Si está desde el teléfono, compartimos el PDF Natural directamente por WhatsApp
+    // Si está desde el teléfono, abrimos la opción de compartir el PDF Natural directamente
     if (detectarEsMovil()) {
       handleCompartirPresupuestoWhatsApp('PDF', cotizActual);
       return;
     }
 
     try {
-      if (showToast) showToast('Generando PDF Natural completo...', 'info');
+      if (showToast) showToast(`Guardado (${cotizActual.numeroTicket || cotizActual.folio}) y descargando PDF...`, 'info');
       const esVentaDoc = cotizActual.tipoDocumento === 'VENTA' || cotizActual.estado === 'VENTA';
       const nombreLimpio = (cotizActual.nombreCliente || 'Cliente').trim().replace(/[^a-zA-Z0-9]/g, '_');
       const prefijoDoc = esVentaDoc ? 'Ticket_Venta' : 'Presupuesto';
       const numFolio = cotizActual.numeroTicket || cotizActual.folio;
       const filename = `${prefijoDoc}_${numFolio}_${nombreLimpio}.pdf`;
 
-      const logoSrc = `${window.location.origin}/logo-letrero.jpg`;
+      const logoSrc = `${window.location.origin}/logo-cabo-icono.png`;
       const pdfBlob = await pdf(
         <PresupuestoPDFDocument
           cotizacion={cotizActual}
@@ -2060,27 +2115,27 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
           </p>
         </div>
 
-        {/* NAVEGACIÓN ENTRE EDITOR E HISTORIAL */}
+        {/* NAVEGACIÓN PRINCIPAL: NUEVO PRESUPUESTO Y VER HISTORIAL */}
         <div className="flex items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
           <button
-            onClick={() => setActiveSubTab('editor')}
+            onClick={handleNuevoPresupuesto}
             className={`px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-2 transition-all ${
               activeSubTab === 'editor'
                 ? 'bg-slate-900 text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                : 'text-slate-700 hover:text-slate-900 hover:bg-slate-200/60'
             }`}
           >
-            <Edit3 size={16} /> Diseñador de Presupuesto
+            <Plus size={16} /> Nuevo Presupuesto
           </button>
           <button
             onClick={() => setActiveSubTab('historial')}
             className={`px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-2 transition-all ${
               activeSubTab === 'historial'
                 ? 'bg-slate-900 text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                : 'text-slate-700 hover:text-slate-900 hover:bg-slate-200/60'
             }`}
           >
-            <FileText size={16} /> Historial
+            <FileText size={16} /> Ver Historial
             {historialCotizaciones.length > 0 && (
               <span className={`text-xs px-2 py-0.5 rounded-full font-black ${
                 activeSubTab === 'historial' ? 'bg-white text-slate-900' : 'bg-slate-300 text-slate-800'
@@ -2093,12 +2148,96 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
       </div>
 
       {/* ========================================================================= */}
-      {/* VISTA 1: DISEÑADOR / EDITOR DE PRESUPUESTO */}
+      {/* VISTA 0: MENÚ INICIAL (NUEVO PRESUPUESTO / VER HISTORIAL) */}
+      {/* ========================================================================= */}
+      {activeSubTab === 'menu' && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto py-8">
+          <button
+            type="button"
+            onClick={handleNuevoPresupuesto}
+            className="bg-white hover:bg-slate-50 border-2 border-slate-200 hover:border-slate-900 rounded-2xl p-8 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center gap-4 group"
+          >
+            <div className="w-16 h-16 rounded-2xl bg-slate-900 text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+              <Plus size={32} />
+            </div>
+            <div>
+              <h2 className="text-xl font-black text-slate-900">Nuevo Presupuesto</h2>
+              <p className="text-sm text-slate-500 mt-1">
+                Inicia una nueva cotización paso a paso con el siguiente folio consecutivo automático.
+              </p>
+            </div>
+            <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-slate-900 text-white px-4 py-2 rounded-xl">
+              Comenzar <ArrowRight size={14} />
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveSubTab('historial')}
+            className="bg-white hover:bg-slate-50 border-2 border-slate-200 hover:border-slate-900 rounded-2xl p-8 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center gap-4 group"
+          >
+            <div className="w-16 h-16 rounded-2xl bg-slate-100 text-slate-900 border border-slate-300 flex items-center justify-center group-hover:scale-105 transition-transform">
+              <FileText size={32} />
+            </div>
+            <div>
+              <h2 className="text-xl font-black text-slate-900">Ver Historial</h2>
+              <p className="text-sm text-slate-500 mt-1">
+                Consulta, edita, descarga en PDF o convierte a reserva los presupuestos guardados ({historialCotizaciones.length}).
+              </p>
+            </div>
+            <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-slate-100 text-slate-900 border border-slate-300 px-4 py-2 rounded-xl">
+              Abrir Historial <ArrowRight size={14} />
+            </span>
+          </button>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* VISTA 1: DISEÑADOR / EDITOR DE PRESUPUESTO PASO A PASO (5 PASOS) */}
       {/* ========================================================================= */}
       {activeSubTab === 'editor' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* PANEL IZQUIERDO: FORMULARIO Y CONTROLES (5 columnas) */}
+          {/* PANEL IZQUIERDO: FORMULARIO PASO A PASO (5 columnas) */}
           <div className="lg:col-span-5 space-y-5">
+            {/* INDICADOR DE PASOS (1 AL 5) */}
+            <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-black uppercase tracking-wider text-slate-800">
+                  Paso {pasoActual} de 5
+                </span>
+                <span className="text-xs font-mono font-bold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded border border-slate-200">
+                  Folio: {cotizacion.numeroTicket || cotizacion.folio}
+                </span>
+              </div>
+              <div className="grid grid-cols-5 gap-1.5">
+                {[
+                  { num: 1, label: 'Idioma' },
+                  { num: 2, label: 'Cliente' },
+                  { num: 3, label: 'Opciones' },
+                  { num: 4, label: 'Itinerario' },
+                  { num: 5, label: 'PDF' }
+                ].map((step) => (
+                  <button
+                    key={step.num}
+                    type="button"
+                    onClick={() => setPasoActual(step.num)}
+                    className={`py-1.5 px-1 rounded-lg text-[11px] font-bold transition-all border text-center ${
+                      pasoActual === step.num
+                        ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                        : pasoActual > step.num
+                          ? 'bg-slate-100 text-slate-800 border-slate-300 hover:bg-slate-200'
+                          : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'
+                    }`}
+                  >
+                    {step.num}. {step.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* ================= PASO 1: IDIOMA Y RESERVA PREVIA ================= */}
+            {pasoActual === 1 && (
+              <>
             {/* BARRA DE ACCIÓN RÁPIDA: IDIOMA Y BOTÓN NUEVO */}
             <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -2215,8 +2354,11 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                 </p>
               )}
             </div>
+              </>
+            )}
 
-            {/* DATOS DEL CLIENTE Y CONFIGURACIÓN */}
+            {/* ================= PASO 2: DATOS DEL CLIENTE HASTA MÉTODO DE PAGO ================= */}
+            {pasoActual === 2 && (
             <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
               <h2 className="text-sm font-bold text-slate-800 uppercase tracking-wide border-b pb-2 flex items-center justify-between">
                 <span>{esVenta ? 'Datos del Cliente y Venta' : 'Datos del Cliente y Cotización'}</span>
@@ -2465,7 +2607,14 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                     className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 focus:outline-none"
                   />
                 </div>
+              </div>
+            </div>
+            )}
 
+            {/* ================= PASO 3: OPCIONES ADICIONALES HASTA MOSTRAR DESGLOSE ================= */}
+            {pasoActual === 3 && (
+            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+              <div className="grid grid-cols-2 gap-3">
                 {/* SECCIÓN EXTRAS EN DATOS DEL CLIENTE: PARADA DE COMPRAS ($30 USD), NIÑOS Y EDADES, SILLAS */}
                 <div className="col-span-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-3">
                   <div className="text-xs font-bold text-slate-700 uppercase tracking-wide border-b border-slate-200 pb-1.5">
@@ -2771,8 +2920,10 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                 </div>
               </div>
             </div>
+            )}
 
-            {/* SECCIÓN DE DESTINOS / ETAPAS DINÁMICAS */}
+            {/* ================= PASO 4: ITINERARIO Y DESTINOS ================= */}
+            {pasoActual === 4 && (
             <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
               <div className="flex items-center justify-between border-b pb-2">
                 <div>
@@ -3167,59 +3318,134 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                 ))}
               </div>
             </div>
+            )}
 
-            {/* BOTONES DE ACCIÓN PRINCIPALES */}
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-2.5">
-              {/* BOTÓN PRINCIPAL PARA REALIZAR VENTA CON TICKET CONSECUTIVO */}
-              {!esVenta ? (
-                <button
-                  type="button"
-                  onClick={handleRealizarVenta}
-                  className="w-full bg-slate-800 hover:bg-slate-950 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-sm transition-all text-sm"
-                  title="Convierte esta cotización en una venta oficial asignándole el siguiente número de ticket consecutivo"
-                >
-                  <Receipt size={18} />
-                  <span>Realizar Venta / Generar Ticket ({proximoTicket})</span>
-                </button>
-              ) : (
-                <div className="bg-slate-100 border border-slate-300 rounded-xl p-3 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle size={18} className="text-slate-800 shrink-0" />
-                    <div>
-                      <div className="text-xs font-black text-slate-900">
-                        VENTA REALIZADA • TICKET #{cotizacion.numeroTicket || cotizacion.folio}
-                      </div>
-                      <div className="text-[11px] text-slate-600 font-medium">
-                        Boleto Oficial de Venta consecutivo activo.
-                      </div>
-                    </div>
-                  </div>
+            {/* ================= PASO 5: GUARDAR EN PDF Y ACCIONES FINALES ================= */}
+            {pasoActual === 5 && (
+            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-3">
+              <div className="border-b border-slate-200 pb-3">
+                <h2 className="text-sm font-black text-slate-900 uppercase tracking-wide flex items-center justify-between">
+                  <span>Paso 5: Guardar y Enviar en PDF</span>
+                  <span className="text-xs font-mono bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
+                    {cotizacion.numeroTicket || cotizacion.folio}
+                  </span>
+                </h2>
+                <p className="text-xs text-slate-500 mt-1">
+                  Al presionar PDF, el presupuesto se guarda automáticamente en el historial con su folio. En celular abrirá el menú para compartir y en PC se descargará en Descargas.
+                </p>
+              </div>
+
+              {/* BOTÓN PRINCIPAL: GUARDAR EN PDF (AUTO-GUARDA EN HISTORIAL + COMPARTE EN MÓVIL / DESCARGA EN PC) */}
+              <button
+                type="button"
+                onClick={() => handleExportarPDFNativo()}
+                className="w-full bg-slate-900 hover:bg-slate-800 text-white font-black py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md transition-all text-sm"
+              >
+                <Download size={18} />
+                <span>Guardar en PDF ({cotizacion.numeroTicket || cotizacion.folio})</span>
+              </button>
+
+              {/* BOTÓN ENVIAR PDF POR WHATSAPP */}
+              <button
+                type="button"
+                onClick={() => handleCompartirPresupuestoWhatsApp('PDF')}
+                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-sm transition-colors text-sm"
+              >
+                <Send size={16} />
+                <span>Enviar PDF por WhatsApp</span>
+              </button>
+
+              {/* BOTÓN NUEVO PRESUPUESTO (SIGUIENTE FOLIO) */}
+              <button
+                type="button"
+                onClick={handleNuevoPresupuesto}
+                className="w-full bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors text-xs"
+              >
+                <Plus size={15} />
+                <span>Crear Nuevo Presupuesto (Siguiente Folio)</span>
+              </button>
+
+              <div className="border-t border-slate-200 pt-3 mt-1 flex flex-col gap-2">
+                {/* BOTÓN PRINCIPAL PARA REALIZAR VENTA CON TICKET CONSECUTIVO */}
+                {!esVenta ? (
                   <button
                     type="button"
-                    onClick={handleRevertirACotizacion}
-                    className="text-[11px] font-bold text-slate-600 hover:text-slate-900 underline px-2 py-1"
-                    title="Volver al modo de cotización preliminar"
+                    onClick={handleRealizarVenta}
+                    className="w-full bg-slate-800 hover:bg-slate-950 text-white font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-xs transition-all text-xs"
+                    title="Convierte esta cotización en una venta oficial asignándole el siguiente número de ticket consecutivo"
                   >
-                    Revertir a Cotización
+                    <Receipt size={16} />
+                    <span>Realizar Venta / Generar Ticket ({proximoTicket})</span>
                   </button>
-                </div>
+                ) : (
+                  <div className="bg-slate-100 border border-slate-300 rounded-xl p-3 flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle size={18} className="text-slate-800 shrink-0" />
+                      <div>
+                        <div className="text-xs font-black text-slate-900">
+                          VENTA REALIZADA • TICKET #{cotizacion.numeroTicket || cotizacion.folio}
+                        </div>
+                        <div className="text-[11px] text-slate-600 font-medium">
+                          Boleto Oficial de Venta consecutivo activo.
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleRevertirACotizacion}
+                      className="text-[11px] font-bold text-slate-600 hover:text-slate-900 underline px-2 py-1"
+                      title="Volver al modo de cotización preliminar"
+                    >
+                      Revertir a Cotización
+                    </button>
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => iniciarConversionAReserva(cotizacion)}
+                  className="w-full bg-white hover:bg-slate-100 text-slate-900 border-2 border-slate-900 font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-xs transition-colors text-xs"
+                >
+                  <ArrowRight size={16} />
+                  Convertir a Reserva(s) en el Sistema
+                </button>
+              </div>
+            </div>
+            )}
+
+            {/* BOTONES DE NAVEGACIÓN INFERIOR (ANTERIOR / SIGUIENTE) EN CADA PASO */}
+            <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  if (pasoActual > 1) setPasoActual(pasoActual - 1);
+                  else setActiveSubTab('menu');
+                }}
+                className="flex-1 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors text-sm"
+              >
+                <ArrowLeft size={16} />
+                {pasoActual === 1 ? 'Menú' : 'Anterior'}
+              </button>
+
+              {pasoActual < 5 ? (
+                <button
+                  type="button"
+                  onClick={() => setPasoActual(pasoActual + 1)}
+                  className="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-sm transition-colors text-sm"
+                >
+                  Siguiente
+                  <ArrowRight size={16} />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => handleExportarPDFNativo()}
+                  className="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-sm transition-colors text-sm"
+                >
+                  <Download size={16} />
+                  Guardar PDF
+                </button>
               )}
-
-              <button
-                onClick={handleGuardarCotizacion}
-                className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-sm transition-colors text-sm"
-              >
-                <CheckCircle size={18} />
-                {esVenta ? 'Guardar Ticket de Venta en Historial' : 'Guardar Presupuesto en Historial'}
-              </button>
-
-              <button
-                onClick={() => iniciarConversionAReserva(cotizacion)}
-                className="w-full bg-white hover:bg-slate-100 text-slate-900 border-2 border-slate-900 font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-xs transition-colors text-sm"
-              >
-                <ArrowRight size={18} />
-                Convertir a Reserva(s) en el Sistema
-              </button>
             </div>
           </div>
 
@@ -3236,24 +3462,14 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
 
               <div className="flex flex-wrap items-center gap-2">
 
-                {/* BOTÓN ENVIAR POR WHATSAPP (PDF NATURAL COMPLETO) */}
+                {/* BOTÓN ENVIAR POR WHATSAPP (PDF NATURAL 100% REAL Y SELECCIONABLE) */}
                 <button
                   onClick={() => handleCompartirPresupuestoWhatsApp('PDF')}
                   className="bg-slate-900 hover:bg-slate-800 text-white font-bold py-2 px-3 rounded-xl text-xs flex items-center gap-1.5 shadow-sm transition-colors"
-                  title="Enviar presupuesto como PDF Natural completo por WhatsApp"
+                  title="Enviar presupuesto como PDF 100% real y nítido (texto seleccionable) por WhatsApp"
                 >
                   <Send size={14} />
                   Enviar PDF por WhatsApp
-                </button>
-
-                {/* BOTÓN ENVIAR IMAGEN */}
-                <button
-                  onClick={() => handleCompartirPresupuestoWhatsApp('PNG')}
-                  className="bg-white hover:bg-slate-100 text-slate-800 font-bold py-2 px-3 rounded-xl text-xs flex items-center gap-1.5 border border-slate-300 transition-colors"
-                  title="Enviar presupuesto como imagen por WhatsApp"
-                >
-                  <FileText size={14} />
-                  Enviar Imagen
                 </button>
 
                 {/* BOTÓN COPIAR AL PORTAPAPELES */}
@@ -3270,10 +3486,10 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                 <button
                   onClick={() => handleExportarPDFNativo()}
                   className="bg-slate-800 hover:bg-slate-950 text-white font-bold py-2 px-4 rounded-xl text-xs flex items-center gap-2 shadow-sm transition-colors"
-                  title="Guardar como PDF Nativo vectorial, texto seleccionable y completo sin cortes"
+                  title="Guardar como PDF 100% real y vectorial (todas las letras se pueden seleccionar y se ven nítidas)"
                 >
                   <Download size={15} />
-                  Guardar en PDF Nativo
+                  Descargar PDF 100% Real
                 </button>
               </div>
             </div>
@@ -3298,11 +3514,22 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                   <tbody>
                     <tr>
                       <td style={{ padding: '18px 24px', width: '62%', verticalAlign: 'middle', border: 'none' }}>
-                        <img
-                          src="/logo-letrero.jpg"
-                          alt="Cabo Private Transportation"
-                          style={{ height: '64px', width: 'auto', objectFit: 'contain', display: 'block', marginBottom: '6px' }}
-                        />
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
+                          <img
+                            src="/logo-cabo-icono.png"
+                            alt="Cabo Private Transportation"
+                            style={{ height: '58px', width: 'auto', objectFit: 'contain', display: 'block' }}
+                          />
+                          <div style={{ lineHeight: 1.05, fontFamily: "'Segoe UI', Roboto, Arial, sans-serif" }}>
+                            <div style={{ fontSize: '23px', fontWeight: 800, letterSpacing: '-0.3px' }}>
+                              <span style={{ color: '#000000' }}>Cabo </span>
+                              <span style={{ color: '#B2BFD0' }}>Private</span>
+                            </div>
+                            <div style={{ fontSize: '20.5px', fontWeight: 800, color: '#B2BFD0', letterSpacing: '-0.2px', marginTop: '2px' }}>
+                              Transportation
+                            </div>
+                          </div>
+                        </div>
                         <h2 style={{ margin: '4px 0 2px 0', fontSize: '15px', color: '#0f172a', fontWeight: 700 }}>{t.tituloPrincipal}</h2>
                         <p style={{ margin: 0, fontSize: '11.5px', color: '#475569' }}>{t.subtituloSeguro}</p>
                       </td>

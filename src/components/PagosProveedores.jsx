@@ -3,7 +3,7 @@ import {
   Search, CheckSquare, Square, FileText, Download,
   CheckCircle, Edit3, X, Save, Receipt, Layers
 } from 'lucide-react';
-import { Document, Page, Text, View, StyleSheet, pdf } from '@react-pdf/renderer';
+import { Document, Page, Text, View, StyleSheet, Image as PdfImage, pdf } from '@react-pdf/renderer';
 
 // ============================================================================
 // ESTILOS VECTORIALES SOBRIOS PARA EL COMPROBANTE PDF NATIVO (@react-pdf/renderer)
@@ -223,7 +223,7 @@ const pdfTicketStyles = StyleSheet.create({
 // ============================================================================
 // COMPONENTE DOCUMENTO PDF NATIVO PARA TICKET INDIVIDUAL O MÚLTIPLE
 // ============================================================================
-const ComprobantePagoPDFDocument = ({ items = [], tituloReporte = 'COMPROBANTE DE PAGO Y ESTADO DE SERVICIOS', folioTicket = '' }) => {
+const ComprobantePagoPDFDocument = ({ items = [], tituloReporte = 'COMPROBANTE DE PAGO Y ESTADO DE SERVICIOS', folioTicket = '', logoSrc }) => {
   const fechaImpresion = new Date().toLocaleDateString('es-MX', {
     year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
   });
@@ -251,10 +251,23 @@ const ComprobantePagoPDFDocument = ({ items = [], tituloReporte = 'COMPROBANTE D
   return (
     <Document>
       <Page size="LETTER" style={pdfTicketStyles.page}>
-        {/* CABECERA */}
+        {/* CABECERA CON LOGO + TEXTO 100% VECTORIAL Y SELECCIONABLE */}
         <View style={pdfTicketStyles.headerBanner}>
           <View>
-            <Text style={pdfTicketStyles.brandTitle}>BALLARD TOUR SERVICES</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 4 }}>
+              {logoSrc ? (
+                <PdfImage src={logoSrc} style={{ width: 72, height: 40, objectFit: 'contain', marginRight: 8 }} />
+              ) : null}
+              <View style={{ justifyContent: 'center' }}>
+                <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
+                  <Text style={{ fontSize: 15, fontFamily: 'Helvetica-Bold', color: '#000000', lineHeight: 1.05 }}>Cabo </Text>
+                  <Text style={{ fontSize: 15, fontFamily: 'Helvetica-Bold', color: '#B2BFD0', lineHeight: 1.05 }}>Private</Text>
+                </View>
+                <Text style={{ fontSize: 13.5, fontFamily: 'Helvetica-Bold', color: '#B2BFD0', lineHeight: 1.08, marginTop: 1 }}>
+                  Transportation
+                </Text>
+              </View>
+            </View>
             <Text style={pdfTicketStyles.brandSubtitle}>{tituloReporte}</Text>
             <Text style={[pdfTicketStyles.fechaEmisionText, { color: '#334155', marginTop: 3 }]}>
               PROVEEDOR(ES): {textoProveedores}
@@ -782,11 +795,13 @@ export default function PagosProveedores({
         ? `PAG-${(listaItems[0].reserva || String(listaItems[0].id).slice(-5)).toUpperCase()}`
         : `LOTE-${Date.now().toString().slice(-6)}`;
 
+      const logoSrc = `${window.location.origin}/logo-cabo-icono.png`;
       const docInstance = (
         <ComprobantePagoPDFDocument
           items={listaItems}
           tituloReporte={tituloPersonalizado || 'COMPROBANTE DE PAGO Y ESTADO DE SERVICIOS'}
           folioTicket={folioTicket}
+          logoSrc={logoSrc}
         />
       );
 
