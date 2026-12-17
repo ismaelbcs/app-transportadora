@@ -42,6 +42,9 @@ const PresupuestoPDFDocument = ({ cotizacion, idioma, formatearMetodoPago, logoS
   const convertedNum = tcNum > 0 ? (isUSD ? totalNum * tcNum : totalNum / tcNum) : 0;
   const primaryCurrency = isUSD ? 'USD' : 'MXN';
   const secondaryCurrency = isUSD ? 'MXN' : 'USD';
+  const modoPrecio = cotizacion.modoVisualizacionPrecio || 'TOTAL';
+  const mostrarPrecioPorTramo = modoPrecio === 'INDIVIDUAL' || modoPrecio === 'AMBOS';
+  const mostrarTotalSumado = modoPrecio === 'TOTAL' || modoPrecio === 'AMBOS';
 
   const tieneExtrasGenerales = cotizacion.paradaCompras || cotizacion.hayNinos || (parseInt(cotizacion.carSeat, 10) > 0) || (parseInt(cotizacion.babySeat, 10) > 0) || (parseInt(cotizacion.booster, 10) > 0);
   const edadesValidas = (cotizacion.edadesNinos || []).map(e => String(e || '').trim()).filter(Boolean);
@@ -202,18 +205,23 @@ const PresupuestoPDFDocument = ({ cotizacion, idioma, formatearMetodoPago, logoS
             {/* TABLA DE ITINERARIO */}
             <View style={{ marginBottom: 14, borderWidth: 1, borderColor: '#cbd5e1' }}>
               <View style={{ flexDirection: 'row', backgroundColor: '#f1f5f9', borderBottomWidth: 1, borderBottomColor: '#94a3b8', paddingVertical: 6, paddingHorizontal: 8 }}>
-                <Text style={{ width: '18%', fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: '#1e293b', textTransform: 'uppercase' }}>
+                <Text style={{ width: mostrarPrecioPorTramo ? '15%' : '18%', fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: '#1e293b', textTransform: 'uppercase' }}>
                   {isEN ? 'STAGE' : 'ETAPA'}
                 </Text>
-                <Text style={{ width: '44%', fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: '#1e293b', textTransform: 'uppercase' }}>
+                <Text style={{ width: mostrarPrecioPorTramo ? '37%' : '44%', fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: '#1e293b', textTransform: 'uppercase' }}>
                   {isEN ? 'ROUTE / DESTINATION DESCRIPTION' : 'DESCRIPCIÓN DEL TRAYECTO / DESTINO'}
                 </Text>
-                <Text style={{ width: '10%', fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: '#1e293b', textTransform: 'uppercase', textAlign: 'center' }}>
+                <Text style={{ width: '8%', fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: '#1e293b', textTransform: 'uppercase', textAlign: 'center' }}>
                   PAX
                 </Text>
-                <Text style={{ width: '28%', fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: '#1e293b', textTransform: 'uppercase' }}>
+                <Text style={{ width: mostrarPrecioPorTramo ? '25%' : '30%', fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: '#1e293b', textTransform: 'uppercase' }}>
                   {isEN ? 'DATE AND TIME' : 'FECHA Y HORA'}
                 </Text>
+                {mostrarPrecioPorTramo ? (
+                  <Text style={{ width: '15%', fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: '#1e293b', textTransform: 'uppercase', textAlign: 'right' }}>
+                    {isEN ? 'PRICE' : 'PRECIO'}
+                  </Text>
+                ) : null}
               </View>
 
               {(cotizacion.etapas || []).map((etapa, idx) => {
@@ -253,12 +261,12 @@ const PresupuestoPDFDocument = ({ cotizacion, idioma, formatearMetodoPago, logoS
                       paddingHorizontal: 8
                     }}
                   >
-                    <View style={{ width: '18%', paddingRight: 6 }}>
+                    <View style={{ width: mostrarPrecioPorTramo ? '15%' : '18%', paddingRight: 6 }}>
                       <Text style={{ fontSize: 9.5, fontFamily: 'Helvetica-Bold', color: '#0f172a' }}>
                         {isEN ? (etapa.etiquetaEN || etapa.etiquetaES) : (etapa.etiquetaES || etapa.etiquetaEN)}
                       </Text>
                     </View>
-                    <View style={{ width: '44%', paddingRight: 6 }}>
+                    <View style={{ width: mostrarPrecioPorTramo ? '37%' : '44%', paddingRight: 6 }}>
                       <Text style={{ fontSize: 9.5, color: '#1e293b' }}>
                         {descripcionTrayecto}
                       </Text>
@@ -277,12 +285,12 @@ const PresupuestoPDFDocument = ({ cotizacion, idioma, formatearMetodoPago, logoS
                         </Text>
                       ) : null}
                     </View>
-                    <View style={{ width: '10%', alignItems: 'center' }}>
+                    <View style={{ width: '8%', alignItems: 'center' }}>
                       <Text style={{ fontSize: 9.5, fontFamily: 'Helvetica-Bold', color: '#0f172a' }}>
                         {paxTramo}
                       </Text>
                     </View>
-                    <View style={{ width: '28%' }}>
+                    <View style={{ width: mostrarPrecioPorTramo ? '25%' : '30%' }}>
                       <Text style={{ fontSize: 9, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 2 }}>
                         {fechaFormateada}
                       </Text>
@@ -335,12 +343,25 @@ const PresupuestoPDFDocument = ({ cotizacion, idioma, formatearMetodoPago, logoS
                         </>
                       )}
                     </View>
+                    {mostrarPrecioPorTramo ? (
+                      <View style={{ width: '15%', alignItems: 'flex-end', justifyContent: 'flex-start' }}>
+                        <Text style={{ fontSize: 9.5, fontFamily: 'Helvetica-Bold', color: '#0f172a' }}>
+                          {etapa.precio && parseFloat(etapa.precio) > 0
+                            ? `$${parseFloat(etapa.precio).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                            : '-'}
+                        </Text>
+                        {etapa.precio && parseFloat(etapa.precio) > 0 ? (
+                          <Text style={{ fontSize: 7, color: '#64748b' }}>{primaryCurrency}</Text>
+                        ) : null}
+                      </View>
+                    ) : null}
                   </View>
                 );
               })}
             </View>
 
             {/* CUADRO DE PRECIO TOTAL SOBRIO */}
+            {mostrarTotalSumado ? (
             <View wrap={false} style={{ backgroundColor: '#f8fafc', borderWidth: 1, borderColor: '#cbd5e1', padding: 12, alignItems: 'flex-end', marginBottom: 12 }}>
               {cotizacion.paradaCompras ? (
                 <Text style={{ fontSize: 8, color: '#475569', fontFamily: 'Helvetica-Bold', marginBottom: 3 }}>
@@ -366,6 +387,7 @@ const PresupuestoPDFDocument = ({ cotizacion, idioma, formatearMetodoPago, logoS
                 </View>
               ) : null}
             </View>
+            ) : null}
 
             {/* INSTRUCCIONES DE LLEGADA */}
             <View wrap={false} style={{ backgroundColor: '#f8fafc', borderWidth: 1, borderColor: '#cbd5e1', padding: 12 }}>
@@ -482,6 +504,7 @@ export default function Presupuestos({
     moneda: 'USD', // 'USD' | 'MXN'
     tipoCambio: getInitialTipoCambio(),
     mostrarEquivalenteMXN: true,
+    modoVisualizacionPrecio: 'TOTAL', // 'TOTAL' | 'INDIVIDUAL' | 'AMBOS'
     notasPersonalizadas: '',
 
     // Extras generales en Datos del Cliente
@@ -1054,7 +1077,15 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
         return prev;
       }
       const filtradas = prev.etapas.filter(e => e.id !== id);
-      return { ...prev, etapas: filtradas };
+      const tienePrecios = filtradas.some(e => parseFloat(e.precio) > 0);
+      let nuevoTotal = prev.precioTotal;
+      if (tienePrecios || prev.etapas.some(e => e.id === id && parseFloat(e.precio) > 0)) {
+        const suma = filtradas.reduce((acc, curr) => acc + (parseFloat(curr.precio) || 0), 0);
+        const tc = parseFloat(prev.tipoCambio) || 20;
+        const extraParada = prev.paradaCompras ? ((prev.moneda || 'USD') === 'USD' ? 30 : 30 * tc) : 0;
+        nuevoTotal = (suma + extraParada).toFixed(2);
+      }
+      return { ...prev, etapas: filtradas, precioTotal: nuevoTotal };
     });
   };
 
@@ -1099,11 +1130,9 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
           const val = parseFloat(curr.precio) || 0;
           return acc + val;
         }, 0);
-        if (suma > 0) {
-          const tc = parseFloat(prev.tipoCambio) || 20;
-          const extraParada = prev.paradaCompras ? ((prev.moneda || 'USD') === 'USD' ? 30 : 30 * tc) : 0;
-          nuevoTotal = (suma + extraParada).toFixed(2);
-        }
+        const tc = parseFloat(prev.tipoCambio) || 20;
+        const extraParada = prev.paradaCompras ? ((prev.moneda || 'USD') === 'USD' ? 30 : 30 * tc) : 0;
+        nuevoTotal = (suma + extraParada).toFixed(2);
       }
 
       // Sincronizar aerolínea y vuelo de llegada o salida con el encabezado si está vacío
@@ -2899,7 +2928,7 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
               <div className="flex items-center justify-between border-b pb-2">
                 <div>
                   <h2 className="text-sm font-bold text-slate-800 uppercase tracking-wide">Itinerario y Destinos</h2>
-                  <p className="text-xs text-slate-500">Agrega o quita tramos libremente con su fecha y hora</p>
+                  <p className="text-xs text-slate-500">Agrega o quita tramos libremente con su fecha, hora y precio</p>
                 </div>
                 <button
                   type="button"
@@ -2908,6 +2937,48 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                 >
                   <Plus size={14} /> + Agregar Destino
                 </button>
+              </div>
+
+              {/* OPCIÓN DE VISUALIZACIÓN DE PRECIOS EN EL TICKET / PDF */}
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold text-slate-700 uppercase">¿Cómo mostrar el precio en el ticket / PDF?</span>
+                </div>
+                <div className="grid grid-cols-3 gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => handleCotizacionChange('modoVisualizacionPrecio', 'TOTAL')}
+                    className={`px-2 py-1.5 rounded-lg text-[11px] font-bold border transition-all ${
+                      (cotizacion.modoVisualizacionPrecio || 'TOTAL') === 'TOTAL'
+                        ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                        : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'
+                    }`}
+                  >
+                    Solo Total Sumado
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleCotizacionChange('modoVisualizacionPrecio', 'INDIVIDUAL')}
+                    className={`px-2 py-1.5 rounded-lg text-[11px] font-bold border transition-all ${
+                      cotizacion.modoVisualizacionPrecio === 'INDIVIDUAL'
+                        ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                        : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'
+                    }`}
+                  >
+                    Solo por Tramo
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleCotizacionChange('modoVisualizacionPrecio', 'AMBOS')}
+                    className={`px-2 py-1.5 rounded-lg text-[11px] font-bold border transition-all ${
+                      cotizacion.modoVisualizacionPrecio === 'AMBOS'
+                        ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                        : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'
+                    }`}
+                  >
+                    Ambos (Tramo + Total)
+                  </button>
+                </div>
               </div>
 
               <div className="space-y-3 max-h-[540px] overflow-y-auto pr-1">
@@ -3217,6 +3288,31 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                           </div>
                         </>
                       )}
+
+                      {/* PRECIO INDIVIDUAL DEL TRAMO (LLEGADA / DESTINO / SALIDA) */}
+                      <div className="sm:col-span-2 pt-2 border-t border-slate-200">
+                        <label className="text-[10px] font-bold text-slate-600 uppercase flex items-center gap-1 mb-0.5">
+                          <DollarSign size={11} className="text-slate-700" />
+                          {idioma === 'EN'
+                            ? `Stage Price (${cotizacion.moneda || 'USD'}) — auto-sums to total`
+                            : `Precio de este tramo (${cotizacion.moneda || 'USD'}) — se suma automáticamente al total`}
+                        </label>
+                        <div className="relative">
+                          <span className="absolute left-2.5 top-1.5 text-slate-500 font-bold text-xs">$</span>
+                          <input
+                            type="number"
+                            step="0.01"
+                            min="0"
+                            value={etapa.precio || ''}
+                            onChange={(e) => handleEtapaChange(etapa.id, 'precio', e.target.value)}
+                            placeholder="0.00"
+                            className="w-full pl-6 pr-12 py-1.5 bg-white border border-slate-300 rounded-lg focus:ring-1 focus:ring-slate-900 text-xs font-bold text-slate-900"
+                          />
+                          <span className="absolute right-2.5 top-1.5 text-[10px] font-bold text-slate-500">
+                            {cotizacion.moneda || 'USD'}
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -3572,21 +3668,31 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                     {t.itinerarioTitulo}
                   </h3>
 
+                  {(() => {
+                    const modoPrecioPreview = cotizacion.modoVisualizacionPrecio || 'TOTAL';
+                    const mostrarPrecioTramoPreview = modoPrecioPreview === 'INDIVIDUAL' || modoPrecioPreview === 'AMBOS';
+                    const monedaPreview = (cotizacion.moneda || 'USD') === 'USD' ? 'USD' : 'MXN';
+                    return (
                   <table style={{ width: '100%', marginBottom: '18px', borderCollapse: 'collapse', border: '1px solid #cbd5e1' }}>
                     <thead>
                       <tr style={{ backgroundColor: '#f1f5f9' }}>
-                        <th style={{ width: '18%', padding: '8px 10px', borderBottom: '1px solid #94a3b8', textAlign: 'left', fontSize: '10.5px', color: '#1e293b', fontWeight: 'bold', textTransform: 'uppercase' }}>
+                        <th style={{ width: mostrarPrecioTramoPreview ? '15%' : '18%', padding: '8px 10px', borderBottom: '1px solid #94a3b8', textAlign: 'left', fontSize: '10.5px', color: '#1e293b', fontWeight: 'bold', textTransform: 'uppercase' }}>
                           {t.colEtapa}
                         </th>
-                        <th style={{ width: '42%', padding: '8px 10px', borderBottom: '1px solid #94a3b8', textAlign: 'left', fontSize: '10.5px', color: '#1e293b', fontWeight: 'bold', textTransform: 'uppercase' }}>
+                        <th style={{ width: mostrarPrecioTramoPreview ? '37%' : '42%', padding: '8px 10px', borderBottom: '1px solid #94a3b8', textAlign: 'left', fontSize: '10.5px', color: '#1e293b', fontWeight: 'bold', textTransform: 'uppercase' }}>
                           {t.colDescripcion}
                         </th>
-                        <th style={{ width: '10%', padding: '8px 10px', borderBottom: '1px solid #94a3b8', textAlign: 'center', fontSize: '10.5px', color: '#1e293b', fontWeight: 'bold', textTransform: 'uppercase' }}>
+                        <th style={{ width: '8%', padding: '8px 10px', borderBottom: '1px solid #94a3b8', textAlign: 'center', fontSize: '10.5px', color: '#1e293b', fontWeight: 'bold', textTransform: 'uppercase' }}>
                           {t.colPax}
                         </th>
-                        <th style={{ width: '30%', padding: '8px 10px', borderBottom: '1px solid #94a3b8', textAlign: 'left', fontSize: '10.5px', color: '#1e293b', fontWeight: 'bold', textTransform: 'uppercase' }}>
+                        <th style={{ width: mostrarPrecioTramoPreview ? '25%' : '32%', padding: '8px 10px', borderBottom: '1px solid #94a3b8', textAlign: 'left', fontSize: '10.5px', color: '#1e293b', fontWeight: 'bold', textTransform: 'uppercase' }}>
                           {t.colFechaHora}
                         </th>
+                        {mostrarPrecioTramoPreview && (
+                          <th style={{ width: '15%', padding: '8px 10px', borderBottom: '1px solid #94a3b8', textAlign: 'right', fontSize: '10.5px', color: '#1e293b', fontWeight: 'bold', textTransform: 'uppercase' }}>
+                            {idioma === 'EN' ? 'PRICE' : 'PRECIO'}
+                          </th>
+                        )}
                       </tr>
                     </thead>
                     <tbody>
@@ -3694,14 +3800,30 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                                 </>
                               )}
                             </td>
+                            {mostrarPrecioTramoPreview && (
+                              <td style={{ padding: '10px', borderBottom: '1px solid #e2e8f0', textAlign: 'right', verticalAlign: 'top', fontWeight: 'bold', fontSize: '13px', color: '#0f172a' }}>
+                                {etapa.precio && parseFloat(etapa.precio) > 0 ? (
+                                  <>
+                                    <div>${parseFloat(etapa.precio).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+                                    <div style={{ fontSize: '10px', color: '#64748b', fontWeight: 'normal' }}>{monedaPreview}</div>
+                                  </>
+                                ) : (
+                                  <span style={{ color: '#94a3b8' }}>-</span>
+                                )}
+                              </td>
+                            )}
                           </tr>
                         );
                       })}
                     </tbody>
                   </table>
+                    );
+                  })()}
 
                   {/* PRECIO TOTAL CON SOPORTE DE TIPO DE CAMBIO Y PESOS MXN */}
                   {(() => {
+                    const modoPrecioPreview = cotizacion.modoVisualizacionPrecio || 'TOTAL';
+                    if (modoPrecioPreview === 'INDIVIDUAL') return null;
                     const isUSD = (cotizacion.moneda || 'USD') === 'USD';
                     const totalNum = parseFloat(cotizacion.precioTotal) || 0;
                     const tcNum = parseFloat(cotizacion.tipoCambio) || 0;

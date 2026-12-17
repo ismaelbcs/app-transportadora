@@ -46,6 +46,7 @@ const initialServiceState = {
 
 const LISTA_HOTELES = [
   // ZONA 1
+  { nombre: "Aeropuerto de Los Cabos SJC", zona: 1 },
   { nombre: "Cabo Azul Resort", zona: 1 },
   { nombre: "Viceroy Los Cabos", zona: 1 },
   { nombre: "Hyatt Ziva Los Cabos", zona: 1 },
