@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "historyId": "5d7a065f-ff73-4084-a86a-f89b7f20db94",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "41f39587f3f57f27b0752585b841600d7536c80ec39fe29d3c5bd2c051fe8d00",
+      "content": "C:\\Users\\eri\\.cache\\hyperframes\\history\\5d7a065f-ff73-4084-a86a-f89b7f20db94\\blobs\\41\\41f39587f3f57f27b0752585b841600d7536c80ec39fe29d3c5bd2c051fe8d00"
+    },
+    "CLAUDE.md": {
+      "hash": "a51de3a9cf393a2a2b9b1912982cca014ca8f01a6e957fdb073ef1c2a9ade812",
+      "content": "C:\\Users\\eri\\.cache\\hyperframes\\history\\5d7a065f-ff73-4084-a86a-f89b7f20db94\\blobs\\a5\\a51de3a9cf393a2a2b9b1912982cca014ca8f01a6e957fdb073ef1c2a9ade812"
+    },
+    "assets/logo-firreconst.png": {
+      "hash": "edf459e5d64b7035836a983857ba3db5aec74b3953a0ac0516bfabb95ad39c70",
+      "content": "C:\\Users\\eri\\.cache\\hyperframes\\history\\5d7a065f-ff73-4084-a86a-f89b7f20db94\\blobs\\ed\\edf459e5d64b7035836a983857ba3db5aec74b3953a0ac0516bfabb95ad39c70"
+    },
+    "assets/pera-descarga.png": {
+      "hash": "0984e27ef3b441a053fa7aabf61580a8c0939accb747f2a4f35bf99c0ae93d80",
+      "content": "C:\\Users\\eri\\.cache\\hyperframes\\history\\5d7a065f-ff73-4084-a86a-f89b7f20db94\\blobs\\09\\0984e27ef3b441a053fa7aabf61580a8c0939accb747f2a4f35bf99c0ae93d80"
+    },
+    "assets/sanitario-wc.png": {
+      "hash": "1ee88461a06a49c12e52551cbb281e3b88cd1e89f591dd8ad69eae36abe8d171",
+      "content": "C:\\Users\\eri\\.cache\\hyperframes\\history\\5d7a065f-ff73-4084-a86a-f89b7f20db94\\blobs\\1e\\1ee88461a06a49c12e52551cbb281e3b88cd1e89f591dd8ad69eae36abe8d171"
+    },
+    "compositions/scene-cierre.html": {
+      "hash": "0a1f677cf48419c87b02b5ad211aef15cf7c3c80b190f65a74dadf3a9929f8a3",
+      "content": "C:\\Users\\eri\\.cache\\hyperframes\\history\\5d7a065f-ff73-4084-a86a-f89b7f20db94\\blobs\\0a\\0a1f677cf48419c87b02b5ad211aef15cf7c3c80b190f65a74dadf3a9929f8a3"
+    },
+    "compositions/scene-diagnostico.html": {
+      "hash": "86d839a1d5e59ea395df70997046839682e89357dca36cf9e3b882d9398c461c",
+      "content": "C:\\Users\\eri\\.cache\\hyperframes\\history\\5d7a065f-ff73-4084-a86a-f89b7f20db94\\blobs\\86\\86d839a1d5e59ea395df70997046839682e89357dca36cf9e3b882d9398c461c"
+    },
+    "compositions/scene-paso1.html": {
+      "hash": "e6fa0f7f91e98dbc1a0a31d57ea74a301daa9ad73d2e8e08e4bd5617281fabd4",
+      "content": "C:\\Users\\eri\\.cache\\hyperframes\\history\\5d7a065f-ff73-4084-a86a-f89b7f20db94\\blobs\\e6\\e6fa0f7f91e98dbc1a0a31d57ea74a301daa9ad73d2e8e08e4bd5617281fabd4"
+    },
+    "compositions/scene-paso2.html": {
+      "hash": "7715753df3a7f3a9d13b16ce50867a3df93a3297c66d2724a62a085ea0baf607",
+      "content": "C:\\Users\\eri\\.cache\\hyperframes\\history\\5d7a065f-ff73-4084-a86a-f89b7f20db94\\blobs\\77\\7715753df3a7f3a9d13b16ce50867a3df93a3297c66d2724a62a085ea0baf607"
+    },
+    "compositions/scene-paso3.html": {
+      "hash": "f620bf86efc1f24b481b52bd536f1d74e8630c187422200e3ed0b4b7fc1f8b8e",
+      "content": "C:\\Users\\eri\\.cache\\hyperframes\\history\\5d7a065f-ff73-4084-a86a-f89b7f20db94\\blobs\\f6\\f620bf86efc1f24b481b52bd536f1d74e8630c187422200e3ed0b4b7fc1f8b8e"
+    },
+    "compositions/scene-paso4.html": {
+      "hash": "f4c229fab401a4dfa35e90d3cc837c015bdac5b6e02c7f3dfc1ab669479f6372",
+      "content": "C:\\Users\\eri\\.cache\\hyperframes\\history\\5d7a065f-ff73-4084-a86a-f89b7f20db94\\blobs\\f4\\f4c229fab401a4dfa35e90d3cc837c015bdac5b6e02c7f3dfc1ab669479f6372"
+    },
+    "compositions/scene-problema.html": {
+      "hash": "7c885a976fbde4019a1008d9e7ff3a6ff3cb889480b610d1e082df25919c7d13",
+      "content": "C:\\Users\\eri\\.cache\\hyperframes\\history\\5d7a065f-ff73-4084-a86a-f89b7f20db94\\blobs\\7c\\7c885a976fbde4019a1008d9e7ff3a6ff3cb889480b610d1e082df25919c7d13"
+    },
+    "compositions/scene-solucion.html": {
+      "hash": "bcb0b49742f38f03f84311b227e5452a2b3f640e44c1867559d43175043aacb8",
+      "content": "C:\\Users\\eri\\.cache\\hyperframes\\history\\5d7a065f-ff73-4084-a86a-f89b7f20db94\\blobs\\bc\\bcb0b49742f38f03f84311b227e5452a2b3f640e44c1867559d43175043aacb8"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "C:\\Users\\eri\\.cache\\hyperframes\\history\\5d7a065f-ff73-4084-a86a-f89b7f20db94\\blobs\\35\\35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "ee63d74c9273f7f0db17ef375b27a1a554ab2ad00027dc3c4d6fc7d0d9d7139c",
+      "content": "C:\\Users\\eri\\.cache\\hyperframes\\history\\5d7a065f-ff73-4084-a86a-f89b7f20db94\\blobs\\ee\\ee63d74c9273f7f0db17ef375b27a1a554ab2ad00027dc3c4d6fc7d0d9d7139c"
+    },
+    "meta.json": {
+      "hash": "80bbb0d07048dac35808696332dee2f56780296015e2a73f4b8298bbf47481b5",
+      "content": "C:\\Users\\eri\\.cache\\hyperframes\\history\\5d7a065f-ff73-4084-a86a-f89b7f20db94\\blobs\\80\\80bbb0d07048dac35808696332dee2f56780296015e2a73f4b8298bbf47481b5"
+    },
+    "package.json": {
+      "hash": "98c44bdcb4d9c9b2a53f158858c762c9960d15fe35387d87dd8e5816149a4424",
+      "content": "C:\\Users\\eri\\.cache\\hyperframes\\history\\5d7a065f-ff73-4084-a86a-f89b7f20db94\\blobs\\98\\98c44bdcb4d9c9b2a53f158858c762c9960d15fe35387d87dd8e5816149a4424"
+    },
+    "assets/narracion.mp3": {
+      "hash": "f3ebce453a39678d21d81777636a41db5906a369bb1beb8d164bfcaeb02d6261",
+      "content": "C:\\Users\\eri\\.cache\\hyperframes\\history\\5d7a065f-ff73-4084-a86a-f89b7f20db94\\blobs\\f3\\f3ebce453a39678d21d81777636a41db5906a369bb1beb8d164bfcaeb02d6261"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "b536476f-1d0f-4ebf-8618-5ae50c9bc415",
+      "completedAt": 1797109709345,
+      "output": "C:\\Users\\eri\\Documents\\caboshuttle\\app-transportadora\\videos-generados\\FIRRECONST-PL-001\\FIRRECONST-PL-001_Tutorial_Pera_Descarga.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

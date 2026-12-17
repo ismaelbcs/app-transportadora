@@ -1,0 +1,134 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .step-banner {
+      position: absolute;
+      top: 220px;
+      left: 72px;
+      right: 72px;
+      background: #222e78;
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .step-num {
+      background: #f36a10;
+      color: #ffffff;
+      font-size: 30px;
+      font-weight: 900;
+      padding: 8px 20px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+    .step-title {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .tank-frame {
+      position: absolute;
+      top: 355px;
+      left: 72px;
+      width: 936px;
+      height: 1080px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 16px solid #e2e8f0;
+      border-radius: 36px;
+      box-shadow: inset 0 22px 45px rgba(15, 23, 42, 0.16), 0 24px 60px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+    .mech-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .pera-new {
+      position: absolute;
+      left: 410px;
+      top: 615px;
+      width: 225px;
+      height: 225px;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 22px rgba(15, 23, 42, 0.32));
+    }
+    .click-ring {
+      position: absolute;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 6px solid #16a34a;
+      background: rgba(22, 163, 74, 0.18);
+      opacity: 0;
+    }
+    .callout-ok {
+      position: absolute;
+      background: rgba(22, 101, 52, 0.95);
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 900;
+      padding: 12px 22px;
+      border-radius: 14px;
+      border: 2px solid #4ade80;
+      opacity: 0;
+    }
+  </style>
+
+  <!-- IMG-008 | Instalar la pera nueva en los soportes correspondientes y alinearla con la salida -->
+  <div id="root" data-composition-id="scene-paso3" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+    <div class="step-banner">
+      <div class="step-num">PASO 3</div>
+      <div class="step-title">Coloca la pera nueva en los mismos soportes</div>
+    </div>
+
+    <div class="tank-frame">
+      <svg class="mech-svg" viewBox="0 0 904 1048">
+        <!-- OBJ-LL-001 -->
+        <rect x="135" y="230" width="44" height="818" rx="12" fill="#334155" />
+        <rect x="115" y="210" width="84" height="58" rx="14" fill="#1e293b" />
+        <rect x="179" y="320" width="120" height="72" rx="18" fill="#475569" stroke="#1e293b" stroke-width="5" />
+        <!-- OBJ-PL-001 -->
+        <rect x="14" y="120" width="76" height="40" rx="10" fill="#cbd5e1" stroke="#64748b" stroke-width="4" />
+        <line x1="88" y1="140" x2="545" y2="180" stroke="#94a3b8" stroke-width="18" stroke-linecap="round" />
+        <circle cx="520" cy="178" r="9" fill="#0f172a" />
+        <!-- Tubo de rebosadero y asiento -->
+        <rect x="655" y="270" width="58" height="778" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="5" />
+        <ellipse cx="522" cy="805" rx="108" ry="30" fill="#cbd5e1" stroke="#64748b" stroke-width="6" />
+        <ellipse cx="522" cy="805" rx="76" ry="20" fill="#0f172a" />
+        <!-- Soportes laterales fijos -->
+        <circle cx="445" cy="795" r="13" fill="#475569" />
+        <circle cx="600" cy="795" r="13" fill="#475569" />
+      </svg>
+
+      <!-- Pera nueva OBJ-PD-001 bajando y encajando exactamente en los soportes -->
+      <img src="assets/pera-descarga.png" alt="Pera nueva OBJ-PD-001" class="pera-new" id="pera-new" />
+
+      <div class="click-ring" id="click-left" style="left: 412px; top: 762px;"></div>
+      <div class="click-ring" id="click-right" style="left: 567px; top: 762px;"></div>
+
+      <div class="callout-ok" id="tag-ok" style="left: 54px; top: 890px;">Encaje perfecto en soportes ✓</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Descender pera nueva OBJ-PD-001 suavemente hasta encajar sobre los soportes laterales
+    tl.fromTo("#pera-new", { y: -380, scale: 1.06, opacity: 0.2 }, { y: 0, scale: 1, opacity: 1, duration: 3.8, ease: "power3.out" }, 0.6);
+    // Confirmación visual de clic en ambos soportes
+    tl.fromTo("#click-left", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1.15, duration: 0.5, ease: "back.out(2)" }, 4.5);
+    tl.fromTo("#click-right", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1.15, duration: 0.5, ease: "back.out(2)" }, 4.7);
+    tl.fromTo("#tag-ok", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 5.1);
+    window.__timelines["scene-paso3"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,165 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #e2e8f0 0%, #f1f5f9 55%, #cbd5e1 100%);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .tile-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.22) 2px, transparent 2px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 2px, transparent 2px);
+      background-size: 180px 180px;
+    }
+    .floor-plane {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 460px;
+      background: linear-gradient(180deg, #cbd5e1 0%, #94a3b8 100%);
+      border-top: 6px solid #94a3b8;
+    }
+    .stage-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 120px;
+    }
+    .tinaco-badge {
+      position: absolute;
+      top: 235px;
+      right: 74px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 3px solid #38bdf8;
+      border-radius: 20px;
+      padding: 18px 24px;
+      color: #ffffff;
+      width: 310px;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.25);
+    }
+    .tinaco-title {
+      font-size: 18px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7dd3fc;
+      margin-bottom: 10px;
+    }
+    .tinaco-meter {
+      width: 100%;
+      height: 22px;
+      background: #1e293b;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #475569;
+    }
+    .tinaco-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      transform-origin: left center;
+    }
+    .tinaco-status {
+      margin-top: 8px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #fca5a5;
+    }
+    .wc-hero {
+      position: relative;
+      width: 760px;
+      height: 760px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 120px;
+    }
+    .wc-shadow {
+      position: absolute;
+      bottom: 36px;
+      width: 520px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.32), transparent 72%);
+    }
+    .wc-img {
+      width: 740px;
+      height: 740px;
+      object-fit: contain;
+      filter: drop-shadow(0 24px 36px rgba(15, 23, 42, 0.22));
+    }
+    .alert-ring {
+      position: absolute;
+      top: 105px;
+      left: 190px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      border: 8px solid #dc2626;
+      background: rgba(220, 38, 38, 0.12);
+      opacity: 0;
+    }
+    .alert-pill {
+      position: absolute;
+      top: 235px;
+      left: 74px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      padding: 14px 24px;
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(220, 38, 38, 0.35);
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-problema" data-start="0" data-duration="12.5" data-width="1080" data-height="1920">
+    <div class="tile-grid"></div>
+    <div class="floor-plane"></div>
+
+    <div class="tinaco-badge" id="tinaco-box">
+      <div class="tinaco-title">Nivel del Tinaco</div>
+      <div class="tinaco-meter">
+        <div class="tinaco-fill" id="tinaco-fill"></div>
+      </div>
+      <div class="tinaco-status" id="tinaco-status">Bajando sin uso...</div>
+    </div>
+
+    <div class="alert-pill" id="alert-pill">¡FUGA EN EL SANITARIO!</div>
+
+    <div class="stage-wrap">
+      <div class="wc-hero" id="wc-camera">
+        <div class="wc-shadow"></div>
+        <!-- OBJ-WC-001: Sanitario blanco de cerámica de dos piezas -->
+        <img src="assets/sanitario-wc.png" alt="Sanitario OBJ-WC-001" class="wc-img" />
+        <div class="alert-ring" id="alert-ring"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Nivel de tinaco bajando constantemente (0s -> 6s)
+    tl.fromTo("#tinaco-fill", { scaleX: 0.92 }, { scaleX: 0.18, duration: 6.5, ease: "power1.inOut" }, 0.3);
+    // Zoom cinematográfico suave hacia el tanque de OBJ-WC-001 (5s -> 12.2s)
+    tl.fromTo("#wc-camera", { scale: 0.96, y: 10 }, { scale: 1.18, y: -35, duration: 7.2, ease: "power2.inOut" }, 4.8);
+    // Aparece alerta sobre el tanque
+    tl.fromTo("#alert-pill", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 5.2);
+    tl.fromTo("#alert-ring", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1.05, duration: 0.7, ease: "power2.out" }, 6.0);
+    tl.to("#alert-ring", { scale: 1.14, opacity: 0.85, duration: 1.2, ease: "sine.inOut" }, 7.0);
+    tl.to("#alert-ring", { scale: 1.02, opacity: 1, duration: 1.2, ease: "sine.inOut" }, 8.2);
+    window.__timelines["scene-problema"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,135 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 60%, #e2e8f0 100%);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .accent-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 16px;
+      background: linear-gradient(90deg, #f36a10 0%, #222e78 100%);
+    }
+    .product-card {
+      position: absolute;
+      top: 250px;
+      left: 80px;
+      right: 80px;
+      background: #ffffff;
+      border: 4px solid #cbd5e1;
+      border-radius: 34px;
+      padding: 46px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 24px 54px rgba(15, 23, 42, 0.14);
+    }
+    .eyebrow {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 2px solid #fdba74;
+      font-size: 22px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 10px 22px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+    .product-img {
+      width: 470px;
+      height: 470px;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 30px rgba(15, 23, 42, 0.22));
+    }
+    .product-title {
+      margin-top: 24px;
+      font-size: 44px;
+      font-weight: 900;
+      color: #0f172a;
+      text-align: center;
+    }
+    .product-sub {
+      margin-top: 10px;
+      font-size: 26px;
+      font-weight: 600;
+      color: #475569;
+      text-align: center;
+    }
+    .firreconst-promo {
+      position: absolute;
+      left: 80px;
+      right: 80px;
+      top: 1070px;
+      background: #222e78;
+      border-radius: 30px;
+      padding: 36px 38px;
+      color: #ffffff;
+      border-bottom: 10px solid #f36a10;
+      box-shadow: 0 20px 44px rgba(34, 46, 120, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .promo-logo-box {
+      background: #ffffff;
+      padding: 18px 34px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .promo-logo {
+      height: 110px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .promo-headline {
+      font-size: 32px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    .promo-cats {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fed7aa;
+      letter-spacing: 0.03em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-solucion" data-start="0" data-duration="15.5" data-width="1080" data-height="1920">
+    <div class="accent-bar"></div>
+
+    <div class="product-card" id="product-card">
+      <div class="eyebrow">Reparación fácil · Hazlo tú mismo</div>
+      <!-- OBJ-PD-001 + OBJ-CR-001 -->
+      <img src="assets/pera-descarga.png" alt="Pera de descarga nueva" class="product-img" id="product-img" />
+      <div class="product-title">Pera de Descarga Universal</div>
+      <div class="product-sub">Caucho de alta durabilidad · Con brazos laterales y cadena</div>
+    </div>
+
+    <div class="firreconst-promo" id="promo-box">
+      <div class="promo-logo-box">
+        <img src="assets/logo-firreconst.png" alt="FIRRECONST" class="promo-logo" />
+      </div>
+      <div class="promo-headline">¡Encuentra esto y mucho más!</div>
+      <div class="promo-cats">PLOMERÍA · HERRAMIENTAS · ELÉCTRICO · CONSTRUCCIÓN</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#product-card", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 0.2);
+    tl.fromTo("#product-img", { scale: 0.88, rotation: -4 }, { scale: 1.02, rotation: 0, duration: 2.2, ease: "power2.out" }, 0.4);
+    tl.fromTo("#promo-box", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 8.5);
+    window.__timelines["scene-solucion"] = tl;
+    tl.seek(0);
+  </script>
+</template>

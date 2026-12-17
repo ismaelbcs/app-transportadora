@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>FIRRECONST-PL-001 | Tutorial cambio de pera de descarga</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --brand-orange: #f36a10;
+        --brand-navy: #222e78;
+        --brand-dark: #0f172a;
+        --brand-light: #f8fafc;
+        --water-blue: #38bdf8;
+        --ok-green: #16a34a;
+        --alert-red: #dc2626;
+        --font-display: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--brand-dark);
+        font-family: var(--font-display);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--brand-dark);
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        z-index: 1;
+      }
+      #brand-header-overlay {
+        position: absolute;
+        top: 54px;
+        left: 60px;
+        right: 60px;
+        z-index: 20;
+        pointer-events: none;
+      }
+      .brand-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(255, 255, 255, 0.96);
+        border: 3px solid var(--brand-navy);
+        border-radius: 24px;
+        padding: 16px 26px;
+        box-shadow: 0 14px 34px rgba(15, 23, 42, 0.28);
+      }
+      .brand-bar-logo {
+        height: 86px;
+        width: auto;
+        object-fit: contain;
+        display: block;
+      }
+      .brand-bar-tag {
+        text-align: right;
+      }
+      .brand-bar-pill {
+        display: inline-block;
+        background: var(--brand-orange);
+        color: #ffffff;
+        font-size: 20px;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 6px 14px;
+        border-radius: 10px;
+      }
+      .brand-bar-sub {
+        margin-top: 6px;
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--brand-navy);
+        letter-spacing: 0.02em;
+      }
+      #captions-host {
+        position: absolute;
+        left: 88px;
+        right: 88px;
+        bottom: 135px;
+        z-index: 30;
+        pointer-events: none;
+      }
+      .caption-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        justify-content: center;
+      }
+      .caption-box {
+        background: rgba(15, 23, 42, 0.9);
+        border-left: 8px solid var(--brand-orange);
+        color: #ffffff;
+        font-size: 36px;
+        font-weight: 800;
+        line-height: 1.28;
+        text-align: center;
+        padding: 20px 28px;
+        border-radius: 18px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        max-width: 900px;
+      }
+      .caption-box strong {
+        color: #fb923c;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="106"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <!-- ESCENAS MODULARES SINCRONIZADAS CON LA NARRACIÓN (106s) -->
+      <div
+        id="scene-1"
+        class="clip scene-host"
+        data-composition-id="scene-problema"
+        data-composition-src="compositions/scene-problema.html"
+        data-start="0"
+        data-duration="12.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+      ></div>
+
+      <div
+        id="scene-2"
+        class="clip scene-host"
+        data-composition-id="scene-diagnostico"
+        data-composition-src="compositions/scene-diagnostico.html"
+        data-start="12.5"
+        data-duration="17"
+        data-track-index="0"
+        data-track-kind="graphics"
+      ></div>
+
+      <div
+        id="scene-3"
+        class="clip scene-host"
+        data-composition-id="scene-solucion"
+        data-composition-src="compositions/scene-solucion.html"
+        data-start="29.5"
+        data-duration="15.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+      ></div>
+
+      <div
+        id="scene-4"
+        class="clip scene-host"
+        data-composition-id="scene-paso1"
+        data-composition-src="compositions/scene-paso1.html"
+        data-start="45"
+        data-duration="10.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+      ></div>
+
+      <div
+        id="scene-5"
+        class="clip scene-host"
+        data-composition-id="scene-paso2"
+        data-composition-src="compositions/scene-paso2.html"
+        data-start="55.5"
+        data-duration="11"
+        data-track-index="0"
+        data-track-kind="graphics"
+      ></div>
+
+      <div
+        id="scene-6"
+        class="clip scene-host"
+        data-composition-id="scene-paso3"
+        data-composition-src="compositions/scene-paso3.html"
+        data-start="66.5"
+        data-duration="9"
+        data-track-index="0"
+        data-track-kind="graphics"
+      ></div>
+
+      <div
+        id="scene-7"
+        class="clip scene-host"
+        data-composition-id="scene-paso4"
+        data-composition-src="compositions/scene-paso4.html"
+        data-start="75.5"
+        data-duration="10.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+      ></div>
+
+      <div
+        id="scene-8"
+        class="clip scene-host"
+        data-composition-id="scene-cierre"
+        data-composition-src="compositions/scene-cierre.html"
+        data-start="86"
+        data-duration="20"
+        data-track-index="0"
+        data-track-kind="graphics"
+      ></div>
+
+      <!-- LOGO FIRRECONST SIEMPRE VISIBLE Y GRANDE (0s a 98.5s; en 98.5s-106s aparece a pantalla completa) -->
+      <div
+        id="brand-header-overlay"
+        class="clip"
+        data-start="0"
+        data-duration="98.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+      >
+        <div class="brand-bar" id="brand-bar-inner">
+          <img
+            src="assets/logo-firreconst.png"
+            alt="FIRRECONST"
+            class="brand-bar-logo"
+          />
+          <div class="brand-bar-tag">
+            <span class="brand-bar-pill">Ferretería Integral</span>
+            <div class="brand-bar-sub">Plomería · Construcción · ¡Esto y más!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTÍTULOS SINCRONIZADOS CON EL GUION EXACTO -->
+      <div
+        id="captions-host"
+        class="clip"
+        data-start="0"
+        data-duration="106"
+        data-track-index="2"
+        data-track-kind="captions"
+      >
+        <div id="cap-01" class="clip caption-line" data-start="0" data-duration="5.2" data-track-index="2">
+          <div class="caption-box">¿Tu tinaco se vacía y no encuentras por dónde se está yendo el agua?</div>
+        </div>
+        <div id="cap-02" class="clip caption-line" data-start="5.2" data-duration="3.8" data-track-index="2">
+          <div class="caption-box">¡Ojo! El problema podría estar en tu <strong>sanitario</strong>.</div>
+        </div>
+        <div id="cap-03" class="clip caption-line" data-start="9.0" data-duration="3.5" data-track-index="2">
+          <div class="caption-box">Una de las causas más comunes es que la <strong>pera de descarga</strong> esté dañada.</div>
+        </div>
+        <div id="cap-04" class="clip caption-line" data-start="12.5" data-duration="5.5" data-track-index="2">
+          <div class="caption-box">¿Qué es la pera de descarga? Es la pieza de goma dentro del tanque del sanitario.</div>
+        </div>
+        <div id="cap-05" class="clip caption-line" data-start="18.0" data-duration="5.5" data-track-index="2">
+          <div class="caption-box">Permite liberar el agua cuando accionamos la palanca.</div>
+        </div>
+        <div id="cap-06" class="clip caption-line" data-start="23.5" data-duration="6.0" data-track-index="2">
+          <div class="caption-box">Cuando se deteriora, deja escapar agua constantemente hacia la taza del baño.</div>
+        </div>
+        <div id="cap-07" class="clip caption-line" data-start="29.5" data-duration="4.5" data-track-index="2">
+          <div class="caption-box">¡Pero no te preocupes! Es una reparación que puedes realizar tú mismo.</div>
+        </div>
+        <div id="cap-08" class="clip caption-line" data-start="34.0" data-duration="5.2" data-track-index="2">
+          <div class="caption-box">Primero, consigue una <strong>pera de descarga</strong> de la medida adecuada.</div>
+        </div>
+        <div id="cap-09" class="clip caption-line" data-start="39.2" data-duration="5.8" data-track-index="2">
+          <div class="caption-box">En <strong>FIRRECONST</strong> contamos con diferentes opciones y te ayudamos a elegirla.</div>
+        </div>
+        <div id="cap-10" class="clip caption-line" data-start="45.0" data-duration="3.0" data-track-index="2">
+          <div class="caption-box">Ahora sí, vamos con la <strong>instalación</strong>.</div>
+        </div>
+        <div id="cap-11" class="clip caption-line" data-start="48.0" data-duration="7.5" data-track-index="2">
+          <div class="caption-box"><strong>Paso 1:</strong> cierra la llave de paso y descarga el sanitario para vaciar el tanque.</div>
+        </div>
+        <div id="cap-12" class="clip caption-line" data-start="55.5" data-duration="11.0" data-track-index="2">
+          <div class="caption-box"><strong>Paso 2:</strong> retira la pera vieja, desenganchándola de los soportes laterales.</div>
+        </div>
+        <div id="cap-13" class="clip caption-line" data-start="66.5" data-duration="9.0" data-track-index="2">
+          <div class="caption-box"><strong>Paso 3:</strong> coloca la pera nueva en los mismos soportes donde estaba la anterior.</div>
+        </div>
+        <div id="cap-14" class="clip caption-line" data-start="75.5" data-duration="10.5" data-track-index="2">
+          <div class="caption-box"><strong>Paso 4:</strong> conecta la nueva cadena a la palanca sin que quede demasiado tensa.</div>
+        </div>
+        <div id="cap-15" class="clip caption-line" data-start="86.0" data-duration="7.5" data-track-index="2">
+          <div class="caption-box">¡Y listo! Abre la llave de paso, deja llenar el tanque y realiza una descarga.</div>
+        </div>
+        <div id="cap-16" class="clip caption-line" data-start="93.5" data-duration="5.0" data-track-index="2">
+          <div class="caption-box">Verifica que selle bien y que el agua deje de pasar continuamente a la taza.</div>
+        </div>
+        <div id="cap-17" class="clip caption-line" data-start="98.5" data-duration="7.5" data-track-index="2">
+          <div class="caption-box">¡Visítanos! En <strong>FIRRECONST</strong> tenemos todo para tus reparaciones y más.</div>
+        </div>
+      </div>
+
+      <!-- AUDIO DE NARRACIÓN ORIGINAL ELEVENLABS (105.72s) -->
+      <audio
+        id="narracion-audio"
+        class="clip"
+        src="assets/narracion.mp3"
+        data-start="0"
+        data-duration="105.72"
+        data-track-index="3"
+      ></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        "#brand-bar-inner",
+        { y: -40, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" },
+        0
+      );
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

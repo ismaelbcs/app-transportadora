@@ -1,0 +1,165 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 60%, #cbd5e1 100%);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .check-stage {
+      position: absolute;
+      inset: 0;
+    }
+    .ok-banner {
+      position: absolute;
+      top: 220px;
+      left: 72px;
+      right: 72px;
+      background: #166534;
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 22px 30px;
+      font-size: 32px;
+      font-weight: 900;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(22, 101, 52, 0.28);
+    }
+    .wc-ok-wrap {
+      position: absolute;
+      top: 370px;
+      left: 72px;
+      right: 72px;
+      height: 820px;
+      background: #ffffff;
+      border: 4px solid #cbd5e1;
+      border-radius: 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.14);
+    }
+    .wc-img {
+      width: 540px;
+      height: 540px;
+      object-fit: contain;
+    }
+    .seal-row {
+      margin-top: 24px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    .seal-pill {
+      background: #dcfce7;
+      color: #166534;
+      border: 3px solid #22c55e;
+      font-size: 24px;
+      font-weight: 900;
+      padding: 12px 24px;
+      border-radius: 16px;
+    }
+    /* PANTALLA FINAL COMERCIAL FIRRECONST (12.5s -> 20s local = 98.5s -> 106s global) */
+    .outro-screen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 55%, #e2e8f0 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 72px 260px 72px;
+      text-align: center;
+      opacity: 0;
+    }
+    .outro-logo-card {
+      background: #ffffff;
+      border: 5px solid #222e78;
+      border-radius: 36px;
+      padding: 46px 52px;
+      box-shadow: 0 24px 56px rgba(34, 46, 120, 0.22);
+      margin-bottom: 42px;
+      width: 100%;
+    }
+    .outro-logo {
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    .outro-title {
+      font-size: 54px;
+      font-weight: 900;
+      color: #222e78;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+    .outro-sub {
+      font-size: 32px;
+      font-weight: 800;
+      color: #f36a10;
+      margin-bottom: 28px;
+    }
+    .outro-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+    .outro-chip {
+      background: #222e78;
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 800;
+      padding: 12px 22px;
+      border-radius: 14px;
+      border-bottom: 5px solid #f36a10;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-cierre" data-start="0" data-duration="20" data-width="1080" data-height="1920">
+    <!-- Fase 1 (0s -> 12.5s): Prueba de funcionamiento y sello hermético -->
+    <div class="check-stage" id="check-stage">
+      <div class="ok-banner">¡LISTO! Sello hermético y cero fugas ✓</div>
+      <div class="wc-ok-wrap">
+        <img src="assets/sanitario-wc.png" alt="Sanitario OBJ-WC-001 funcionando" class="wc-img" />
+        <div class="seal-row">
+          <div class="seal-pill">Llave abierta ✓</div>
+          <div class="seal-pill">Tanque lleno ✓</div>
+          <div class="seal-pill">Sin fugas ✓</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fase 2 (12.5s -> 20s): Cierre comercial FIRRECONST con logo grande -->
+    <div class="outro-screen" id="outro-screen">
+      <div class="outro-logo-card" id="outro-logo-card">
+        <img src="assets/logo-firreconst.png" alt="FIRRECONST" class="outro-logo" />
+      </div>
+      <div class="outro-title">¡En FIRRECONST encuentras esto y mucho más!</div>
+      <div class="outro-sub">Tu ferretería completa · Te ayudamos a elegir</div>
+      <div class="outro-grid">
+        <div class="outro-chip">Plomería</div>
+        <div class="outro-chip">Herramientas</div>
+        <div class="outro-chip">Eléctrico</div>
+        <div class="outro-chip">Construcción</div>
+        <div class="outro-chip">Ferretería General</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Transición limpia al cierre comercial FIRRECONST a los 12.2s (98.2s global)
+    tl.to("#check-stage", { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 12.0);
+    tl.fromTo("#outro-screen", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power2.out" }, 12.2);
+    tl.fromTo("#outro-logo-card", { scale: 0.88, y: 30 }, { scale: 1, y: 0, duration: 0.8, ease: "back.out(1.4)" }, 12.4);
+    window.__timelines["scene-cierre"] = tl;
+    tl.seek(0);
+  </script>
+</template>
