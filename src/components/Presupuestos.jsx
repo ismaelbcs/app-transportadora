@@ -9,7 +9,7 @@ import {
 import { Document, Page, Text, View, Image as PdfImage, pdf } from '@react-pdf/renderer';
 
 // Documento PDF Nativo Vectorial para Presupuesto / Ticket de Venta (Diseño Sobrio, Formal y Recto)
-const PresupuestoPDFDocument = ({ cotizacion, idioma, formatearMetodoPago, logoSrc }) => {
+const PresupuestoPDFDocument = ({ cotizacion, idioma, formatearMetodoPago, logoSrc, baseOrigin = '' }) => {
   const isEN = idioma === 'EN';
   const esVenta = cotizacion.tipoDocumento === 'VENTA' || cotizacion.estado === 'VENTA';
   const numFolio = cotizacion.numeroTicket || cotizacion.folio || 'QT-00100';
@@ -605,6 +605,99 @@ const PresupuestoPDFDocument = ({ cotizacion, idioma, formatearMetodoPago, logoS
           </View>
         ) : null}
 
+        {/* HOJA EXTRA: FOTOS DE SUV (EXTERIOR E INTERIOR) */}
+        {cotizacion.incluirFotosSUV ? (
+          <View break style={{ borderWidth: 1, borderColor: '#94a3b8', padding: 14 }}>
+            <View style={{ borderBottomWidth: 1.5, borderBottomColor: '#0f172a', paddingBottom: 4, marginBottom: 10 }}>
+              <Text style={{ fontSize: 12, fontFamily: 'Helvetica-Bold', color: '#0f172a', textTransform: 'uppercase' }}>
+                {isEN ? 'VEHICLE GALLERY — SUV (EXPEDITION / SUBURBAN)' : 'GALERÍA DE VEHÍCULO — SUV (EXPEDITION / SUBURBAN)'}
+              </Text>
+              <Text style={{ fontSize: 8.5, color: '#475569', marginTop: 2 }}>
+                {isEN ? 'Exterior and interior reference photos of our private SUV units.' : 'Fotos de referencia exterior e interior de nuestras unidades SUV privadas.'}
+              </Text>
+            </View>
+
+            {/* EXTERIOR SUV */}
+            <Text style={{ fontSize: 9.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', textTransform: 'uppercase', marginBottom: 6 }}>
+              {isEN ? 'SUV EXTERIOR' : 'EXTERIOR SUV'}
+            </Text>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginBottom: 12 }}>
+              {[
+                '/fotos-vehiculos/suv/exterior/exterior-1.jpg',
+                '/fotos-vehiculos/suv/exterior/exterior-3.jpg',
+                '/fotos-vehiculos/suv/exterior/exterior-4.jpg',
+                '/fotos-vehiculos/suv/exterior/exterior-2.png'
+              ].map((rel, i) => (
+                <View key={i} style={{ width: '48.8%', height: 118, borderWidth: 1, borderColor: '#cbd5e1', backgroundColor: '#f8fafc', marginBottom: 8, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
+                  <PdfImage src={`${baseOrigin}${rel}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                </View>
+              ))}
+            </View>
+
+            {/* INTERIOR SUV */}
+            <Text style={{ fontSize: 9.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', textTransform: 'uppercase', marginBottom: 6 }}>
+              {isEN ? 'SUV INTERIOR' : 'INTERIOR SUV'}
+            </Text>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+              {[
+                '/fotos-vehiculos/suv/interior/interior-1.jpg',
+                '/fotos-vehiculos/suv/interior/interior-2.jpg',
+                '/fotos-vehiculos/suv/interior/interior-3.jpg'
+              ].map((rel, i) => (
+                <View key={i} style={{ width: '32%', height: 128, borderWidth: 1, borderColor: '#cbd5e1', backgroundColor: '#f8fafc', overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
+                  <PdfImage src={`${baseOrigin}${rel}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                </View>
+              ))}
+            </View>
+          </View>
+        ) : null}
+
+        {/* HOJA EXTRA: FOTOS DE VAN (EXTERIOR E INTERIOR) */}
+        {cotizacion.incluirFotosVAN ? (
+          <View break style={{ borderWidth: 1, borderColor: '#94a3b8', padding: 14 }}>
+            <View style={{ borderBottomWidth: 1.5, borderBottomColor: '#0f172a', paddingBottom: 4, marginBottom: 10 }}>
+              <Text style={{ fontSize: 12, fontFamily: 'Helvetica-Bold', color: '#0f172a', textTransform: 'uppercase' }}>
+                {isEN ? 'VEHICLE GALLERY — VAN (TOYOTA HIACE / GROUP VAN)' : 'GALERÍA DE VEHÍCULO — VAN (TOYOTA HIACE / GRUPOS)'}
+              </Text>
+              <Text style={{ fontSize: 8.5, color: '#475569', marginTop: 2 }}>
+                {isEN ? 'Exterior and interior reference photos of our private VAN units.' : 'Fotos de referencia exterior e interior de nuestras unidades VAN privadas.'}
+              </Text>
+            </View>
+
+            {/* EXTERIOR VAN */}
+            <Text style={{ fontSize: 9.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', textTransform: 'uppercase', marginBottom: 6 }}>
+              {isEN ? 'VAN EXTERIOR' : 'EXTERIOR VAN'}
+            </Text>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 14 }}>
+              {[
+                '/fotos-vehiculos/van/exterior/exterior-1.jpg',
+                '/fotos-vehiculos/van/exterior/exterior-2.jpg',
+                '/fotos-vehiculos/van/exterior/exterior-3.jpg'
+              ].map((rel, i) => (
+                <View key={i} style={{ width: '32%', height: 150, borderWidth: 1, borderColor: '#cbd5e1', backgroundColor: '#f8fafc', overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
+                  <PdfImage src={`${baseOrigin}${rel}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                </View>
+              ))}
+            </View>
+
+            {/* INTERIOR VAN */}
+            <Text style={{ fontSize: 9.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', textTransform: 'uppercase', marginBottom: 6 }}>
+              {isEN ? 'VAN INTERIOR' : 'INTERIOR VAN'}
+            </Text>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+              {[
+                '/fotos-vehiculos/van/interior/interior-1.jpg',
+                '/fotos-vehiculos/van/interior/interior-2.jpg',
+                '/fotos-vehiculos/van/interior/interior-3.jpg'
+              ].map((rel, i) => (
+                <View key={i} style={{ width: '32%', height: 150, borderWidth: 1, borderColor: '#cbd5e1', backgroundColor: '#f8fafc', overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
+                  <PdfImage src={`${baseOrigin}${rel}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                </View>
+              ))}
+            </View>
+          </View>
+        ) : null}
+
         {/* PIE DE PÁGINA FIJO EN TODAS LAS PÁGINAS CON NUMERACIÓN (PÁGINA 1, 2, 3...) */}
         <View
           fixed
@@ -730,6 +823,8 @@ export default function Presupuestos({
     tipoCambio: getInitialTipoCambio(),
     mostrarEquivalenteMXN: true,
     incluirPoliticasCancelacion: false,
+    incluirFotosSUV: false,
+    incluirFotosVAN: false,
     modoVisualizacionPrecio: 'TOTAL', // 'TOTAL' | 'INDIVIDUAL' | 'AMBOS'
     notasPersonalizadas: '',
 
@@ -1549,6 +1644,9 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
       moneda: 'USD',
       tipoCambio: getInitialTipoCambio(),
       mostrarEquivalenteMXN: true,
+      incluirPoliticasCancelacion: false,
+      incluirFotosSUV: false,
+      incluirFotosVAN: false,
       notasPersonalizadas: '',
       paradaCompras: false,
       hayNinos: false,
@@ -1777,6 +1875,7 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
             idioma={idiomaActual}
             formatearMetodoPago={formatearMetodoPago}
             logoSrc={logoSrc}
+            baseOrigin={window.location.origin}
           />
         ).toBlob();
         const filename = `${baseFilename}.pdf`;
@@ -1890,6 +1989,7 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
           idioma={idiomaActual}
           formatearMetodoPago={formatearMetodoPago}
           logoSrc={logoSrc}
+          baseOrigin={window.location.origin}
         />
       ).toBlob();
 
@@ -3154,6 +3254,32 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                               }
                             </span>
                           </label>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <label className="flex items-center gap-2 text-[11px] font-bold text-slate-800 cursor-pointer select-none hover:text-slate-950 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2">
+                              <input
+                                type="checkbox"
+                                checked={!!cotizacion.incluirFotosSUV}
+                                onChange={(e) => handleCotizacionChange('incluirFotosSUV', e.target.checked)}
+                                className="w-4 h-4 text-slate-900 rounded border-slate-300 focus:ring-slate-900"
+                              />
+                              <span>
+                                {idioma === 'EN' ? 'Include SUV Photos (Ext. & Int.)' : 'Incluir Fotos SUV (Ext. e Int.)'}
+                              </span>
+                            </label>
+
+                            <label className="flex items-center gap-2 text-[11px] font-bold text-slate-800 cursor-pointer select-none hover:text-slate-950 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2">
+                              <input
+                                type="checkbox"
+                                checked={!!cotizacion.incluirFotosVAN}
+                                onChange={(e) => handleCotizacionChange('incluirFotosVAN', e.target.checked)}
+                                className="w-4 h-4 text-slate-900 rounded border-slate-300 focus:ring-slate-900"
+                              />
+                              <span>
+                                {idioma === 'EN' ? 'Include VAN Photos (Ext. & Int.)' : 'Incluir Fotos VAN (Ext. e Int.)'}
+                              </span>
+                            </label>
+                          </div>
                         </div>
                       </div>
                     );
@@ -3593,6 +3719,35 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                   </div>
                 </div>
               </label>
+
+              {/* CASILLAS RÁPIDAS: FOTOS DE VEHÍCULOS (SUV / VAN) COMO HOJA EXTRA */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <label className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 cursor-pointer select-none transition-colors">
+                  <input
+                    type="checkbox"
+                    checked={!!cotizacion.incluirFotosSUV}
+                    onChange={(e) => handleCotizacionChange('incluirFotosSUV', e.target.checked)}
+                    className="w-4 h-4 text-slate-900 rounded border-slate-400 focus:ring-slate-900"
+                  />
+                  <div className="text-xs">
+                    <div className="font-bold text-slate-900">Fotos SUV</div>
+                    <div className="text-[10px] text-slate-500">Exterior e Interior (Hoja extra)</div>
+                  </div>
+                </label>
+
+                <label className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 cursor-pointer select-none transition-colors">
+                  <input
+                    type="checkbox"
+                    checked={!!cotizacion.incluirFotosVAN}
+                    onChange={(e) => handleCotizacionChange('incluirFotosVAN', e.target.checked)}
+                    className="w-4 h-4 text-slate-900 rounded border-slate-400 focus:ring-slate-900"
+                  />
+                  <div className="text-xs">
+                    <div className="font-bold text-slate-900">Fotos VAN</div>
+                    <div className="text-[10px] text-slate-500">Exterior e Interior (Hoja extra)</div>
+                  </div>
+                </label>
+              </div>
 
               {/* BOTÓN PRINCIPAL: GUARDAR EN PDF (AUTO-GUARDA EN HISTORIAL + COMPARTE EN MÓVIL / DESCARGA EN PC) */}
               <button
@@ -4205,8 +4360,58 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                           : 'Incluye tablas de Traslados Individuales (1 a 6 pax) y Grupales (7 a 15 pax), Vuelos Cancelados/Retrasados, Clima, Tiempos de Espera ($15 USD c/10 min), Modificaciones de Horario (72h / confirmación 2h), Proceso de Reembolsos y Temporada Alta.'}
                       </p>
                       <div style={{ textAlign: 'right', fontSize: '11px', fontWeight: 'bold', color: '#0f172a' }}>
-                        {idioma === 'EN' ? 'Page 2 of 2 (Auto-numbered in PDF)' : 'Página 2 de 2 (Numeración automática en PDF)'}
+                        {idioma === 'EN' ? 'Page 2 (Auto-numbered in PDF)' : 'Página 2 (Numeración automática en PDF)'}
                       </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* VISTA PREVIA HOJA EXTRA: FOTOS SUV (EXTERIOR E INTERIOR) */}
+                {cotizacion.incluirFotosSUV && (
+                  <div style={{ borderTop: '6px solid #e2e8f0', backgroundColor: '#ffffff', padding: '18px 24px' }}>
+                    <h3 style={{ color: '#0f172a', margin: '0 0 10px 0', fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', borderBottom: '1.5px solid #0f172a', paddingBottom: '4px' }}>
+                      {idioma === 'EN' ? 'Vehicle Gallery — SUV (Extra Page)' : 'Galería de Vehículo — SUV (Hoja Extra)'}
+                    </h3>
+                    <div style={{ fontSize: '11px', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', marginBottom: '6px' }}>
+                      {idioma === 'EN' ? 'SUV EXTERIOR' : 'EXTERIOR SUV'}
+                    </div>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px', marginBottom: '12px' }}>
+                      {['/fotos-vehiculos/suv/exterior/exterior-1.jpg', '/fotos-vehiculos/suv/exterior/exterior-3.jpg', '/fotos-vehiculos/suv/exterior/exterior-4.jpg', '/fotos-vehiculos/suv/exterior/exterior-2.png'].map((src, i) => (
+                        <img key={i} src={src} alt="SUV Exterior" style={{ width: '100%', height: '110px', objectFit: 'cover', border: '1px solid #cbd5e1' }} />
+                      ))}
+                    </div>
+                    <div style={{ fontSize: '11px', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', marginBottom: '6px' }}>
+                      {idioma === 'EN' ? 'SUV INTERIOR' : 'INTERIOR SUV'}
+                    </div>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
+                      {['/fotos-vehiculos/suv/interior/interior-1.jpg', '/fotos-vehiculos/suv/interior/interior-2.jpg', '/fotos-vehiculos/suv/interior/interior-3.jpg'].map((src, i) => (
+                        <img key={i} src={src} alt="SUV Interior" style={{ width: '100%', height: '100px', objectFit: 'cover', border: '1px solid #cbd5e1' }} />
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* VISTA PREVIA HOJA EXTRA: FOTOS VAN (EXTERIOR E INTERIOR) */}
+                {cotizacion.incluirFotosVAN && (
+                  <div style={{ borderTop: '6px solid #e2e8f0', backgroundColor: '#ffffff', padding: '18px 24px' }}>
+                    <h3 style={{ color: '#0f172a', margin: '0 0 10px 0', fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', borderBottom: '1.5px solid #0f172a', paddingBottom: '4px' }}>
+                      {idioma === 'EN' ? 'Vehicle Gallery — VAN (Extra Page)' : 'Galería de Vehículo — VAN (Hoja Extra)'}
+                    </h3>
+                    <div style={{ fontSize: '11px', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', marginBottom: '6px' }}>
+                      {idioma === 'EN' ? 'VAN EXTERIOR' : 'EXTERIOR VAN'}
+                    </div>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', marginBottom: '12px' }}>
+                      {['/fotos-vehiculos/van/exterior/exterior-1.jpg', '/fotos-vehiculos/van/exterior/exterior-2.jpg', '/fotos-vehiculos/van/exterior/exterior-3.jpg'].map((src, i) => (
+                        <img key={i} src={src} alt="VAN Exterior" style={{ width: '100%', height: '105px', objectFit: 'cover', border: '1px solid #cbd5e1' }} />
+                      ))}
+                    </div>
+                    <div style={{ fontSize: '11px', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', marginBottom: '6px' }}>
+                      {idioma === 'EN' ? 'VAN INTERIOR' : 'INTERIOR VAN'}
+                    </div>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
+                      {['/fotos-vehiculos/van/interior/interior-1.jpg', '/fotos-vehiculos/van/interior/interior-2.jpg', '/fotos-vehiculos/van/interior/interior-3.jpg'].map((src, i) => (
+                        <img key={i} src={src} alt="VAN Interior" style={{ width: '100%', height: '105px', objectFit: 'cover', border: '1px solid #cbd5e1' }} />
+                      ))}
                     </div>
                   </div>
                 )}
