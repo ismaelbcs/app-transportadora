@@ -51,48 +51,48 @@ const PresupuestoPDFDocument = ({ cotizacion, idioma, formatearMetodoPago, logoS
 
   return (
     <Document>
-      <Page size="LETTER" style={{ backgroundColor: '#ffffff', padding: 28, fontFamily: 'Helvetica', color: '#0f172a' }}>
-        <View style={{ borderWidth: 1, borderColor: '#94a3b8' }}>
-          {/* ENCABEZADO CON LOGO ICONO + TEXTO VECTORIAL 100% SELECCIONABLE "Cabo Private Transportation" */}
-          <View style={{ backgroundColor: '#ffffff', borderBottomWidth: 2, borderBottomColor: '#0f172a', padding: 18, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-            <View style={{ width: '62%' }}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 4 }}>
-                {logoSrc ? (
-                  <PdfImage src={logoSrc} style={{ width: 92, height: 50, objectFit: 'contain', marginRight: 8 }} />
-                ) : null}
-                <View style={{ justifyContent: 'center' }}>
-                  <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
-                    <Text style={{ fontSize: 19, fontFamily: 'Helvetica-Bold', color: '#000000', lineHeight: 1.05 }}>Cabo </Text>
-                    <Text style={{ fontSize: 19, fontFamily: 'Helvetica-Bold', color: '#B2BFD0', lineHeight: 1.05 }}>Private</Text>
-                  </View>
-                  <Text style={{ fontSize: 17, fontFamily: 'Helvetica-Bold', color: '#B2BFD0', lineHeight: 1.08, marginTop: 1 }}>
-                    Transportation
-                  </Text>
-                </View>
-              </View>
-              <Text style={{ color: '#0f172a', fontSize: 12.5, fontFamily: 'Helvetica-Bold', marginTop: 4 }}>{tituloPrincipal}</Text>
-              <Text style={{ color: '#475569', fontSize: 8.5, marginTop: 2 }}>{subtituloSeguro}</Text>
-            </View>
-            <View style={{ width: '38%', alignItems: 'flex-end' }}>
-              <View style={{ borderWidth: 1, borderColor: '#0f172a', backgroundColor: '#ffffff', paddingHorizontal: 10, paddingVertical: 4, marginBottom: 6 }}>
-                <Text style={{ color: '#0f172a', fontSize: 8.5, fontFamily: 'Helvetica-Bold' }}>{badgeEstado}</Text>
-              </View>
-              <Text style={{ color: '#0f172a', fontSize: 10, fontFamily: 'Helvetica-Bold' }}>
-                {folioLabel} {numFolio}
-              </Text>
-              {cotizacion.folioReservaAsignado ? (
-                <Text style={{ color: '#0f172a', fontSize: 8.5, fontFamily: 'Helvetica-Bold', marginTop: 1 }}>
-                  {isEN ? 'RESERVATION #:' : 'RESERVA:'} {cotizacion.folioReservaAsignado}
-                </Text>
+      <Page size="LETTER" style={{ backgroundColor: '#ffffff', paddingTop: 24, paddingBottom: 46, paddingHorizontal: 28, fontFamily: 'Helvetica', color: '#0f172a' }}>
+        {/* ENCABEZADO FIJO EN TODAS LAS PÁGINAS (MISMO DISEÑO, LOGO, FOLIO Y TIPOGRAFÍA) */}
+        <View fixed style={{ backgroundColor: '#ffffff', borderWidth: 1, borderColor: '#94a3b8', borderBottomWidth: 2, borderBottomColor: '#0f172a', padding: 14, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+          <View style={{ width: '62%' }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 3 }}>
+              {logoSrc ? (
+                <PdfImage src={logoSrc} style={{ width: 84, height: 46, objectFit: 'contain', marginRight: 8 }} />
               ) : null}
-              <Text style={{ color: '#475569', fontSize: 8.5, marginTop: 2 }}>
-                {fechaLabel} {fechaEmision}
-              </Text>
+              <View style={{ justifyContent: 'center' }}>
+                <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
+                  <Text style={{ fontSize: 18, fontFamily: 'Helvetica-Bold', color: '#000000', lineHeight: 1.05 }}>Cabo </Text>
+                  <Text style={{ fontSize: 18, fontFamily: 'Helvetica-Bold', color: '#B2BFD0', lineHeight: 1.05 }}>Private</Text>
+                </View>
+                <Text style={{ fontSize: 16, fontFamily: 'Helvetica-Bold', color: '#B2BFD0', lineHeight: 1.08, marginTop: 1 }}>
+                  Transportation
+                </Text>
+              </View>
             </View>
+            <Text style={{ color: '#0f172a', fontSize: 11.5, fontFamily: 'Helvetica-Bold', marginTop: 3 }}>{tituloPrincipal}</Text>
+            <Text style={{ color: '#475569', fontSize: 8, marginTop: 1 }}>{subtituloSeguro}</Text>
           </View>
+          <View style={{ width: '38%', alignItems: 'flex-end' }}>
+            <View style={{ borderWidth: 1, borderColor: '#0f172a', backgroundColor: '#ffffff', paddingHorizontal: 10, paddingVertical: 3, marginBottom: 5 }}>
+              <Text style={{ color: '#0f172a', fontSize: 8, fontFamily: 'Helvetica-Bold' }}>{badgeEstado}</Text>
+            </View>
+            <Text style={{ color: '#0f172a', fontSize: 9.5, fontFamily: 'Helvetica-Bold' }}>
+              {folioLabel} {numFolio}
+            </Text>
+            {cotizacion.folioReservaAsignado ? (
+              <Text style={{ color: '#0f172a', fontSize: 8, fontFamily: 'Helvetica-Bold', marginTop: 1 }}>
+                {isEN ? 'RESERVATION #:' : 'RESERVA:'} {cotizacion.folioReservaAsignado}
+              </Text>
+            ) : null}
+            <Text style={{ color: '#475569', fontSize: 8, marginTop: 2 }}>
+              {fechaLabel} {fechaEmision}
+            </Text>
+          </View>
+        </View>
 
+        <View style={{ borderWidth: 1, borderColor: '#94a3b8' }}>
           {/* CUERPO DEL DOCUMENTO */}
-          <View style={{ padding: 18 }}>
+          <View style={{ padding: 16 }}>
             {/* TABLA DE DATOS GENERALES DEL CLIENTE */}
             <View style={{ borderWidth: 1, borderColor: '#cbd5e1', marginBottom: 14 }}>
               {/* FILA 1: CLIENTE, PAX, VEHÍCULO, VUELO */}
@@ -401,12 +401,237 @@ const PresupuestoPDFDocument = ({ cotizacion, idioma, formatearMetodoPago, logoS
               </Text>
             </View>
           </View>
+        </View>
 
-          {/* PIE DE PÁGINA SOBRIO */}
-          <View wrap={false} style={{ borderTopWidth: 1, borderTopColor: '#cbd5e1', backgroundColor: '#f1f5f9', paddingVertical: 10, paddingHorizontal: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Text style={{ fontSize: 8.5, color: '#334155', fontFamily: 'Helvetica-Bold' }}>Tel: +52 612 194 3286   |   reservationballard@gmail.com</Text>
-            <Text style={{ fontSize: 8.5, color: '#0f172a', fontFamily: 'Helvetica-Bold' }}>www.caboprivateairporttransfers.com</Text>
+        {/* PÁGINAS ADICIONALES: POLÍTICAS DE CANCELACIÓN (OPCIONAL) */}
+        {cotizacion.incluirPoliticasCancelacion ? (
+          <View break style={{ borderWidth: 1, borderColor: '#94a3b8', padding: 16 }}>
+            {/* TÍTULO PRINCIPAL DE POLÍTICAS */}
+            <View style={{ borderBottomWidth: 1.5, borderBottomColor: '#0f172a', paddingBottom: 5, marginBottom: 10 }}>
+              <Text style={{ fontSize: 12, fontFamily: 'Helvetica-Bold', color: '#0f172a', textTransform: 'uppercase' }}>
+                {isEN ? 'CANCELLATION POLICIES, WAITING TIMES & SCHEDULE CHANGES' : 'POLÍTICAS DE CANCELACIÓN, TIEMPOS DE ESPERA Y MODIFICACIONES'}
+              </Text>
+              <Text style={{ fontSize: 8.5, color: '#475569', marginTop: 2 }}>
+                {isEN
+                  ? 'Transparency and clarity in your reservations and refunds.'
+                  : 'Transparencia y claridad en tus reservas y reembolsos.'}
+              </Text>
+            </View>
+
+            {/* INTRODUCCIÓN Y CANALES OFICIALES */}
+            <View wrap={false} style={{ backgroundColor: '#f8fafc', borderWidth: 1, borderColor: '#cbd5e1', padding: 10, marginBottom: 10 }}>
+              <Text style={{ fontSize: 8.5, color: '#334155', lineHeight: 1.4, textAlign: 'justify', marginBottom: 6 }}>
+                {isEN
+                  ? 'These Policies are an integral part of our Terms and Conditions. Upon receiving a confirmation code, these policies take effect. Our goal is to be fair with your investment and with the time of our drivers.'
+                  : 'Las presentes Políticas forman parte integral de nuestros Términos y Condiciones. Al recibir un código de confirmación, estas políticas entran en vigor. Nuestro objetivo es ser justos con tu inversión y con el tiempo de nuestros operadores.'}
+              </Text>
+              <Text style={{ fontSize: 8, fontFamily: 'Helvetica-Bold', color: '#0f172a' }}>
+                {isEN ? 'Official cancellation channels: ' : 'Canales oficiales para cancelaciones: '}
+                <Text style={{ fontFamily: 'Helvetica', color: '#334155' }}>WhatsApp: +52 612 194 3286  |  reservationballard@gmail.com</Text>
+              </Text>
+            </View>
+
+            {/* TABLA 1: TRASLADOS INDIVIDUALES */}
+            <View wrap={false} style={{ marginBottom: 10 }}>
+              <Text style={{ fontSize: 9.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 4, textTransform: 'uppercase' }}>
+                {isEN ? 'Individual Transfers (1 to 6 Passengers)' : 'Traslados Individuales (1 a 6 Pasajeros)'}
+              </Text>
+              <View style={{ borderWidth: 1, borderColor: '#cbd5e1' }}>
+                <View style={{ flexDirection: 'row', backgroundColor: '#f1f5f9', borderBottomWidth: 1, borderBottomColor: '#94a3b8', paddingVertical: 5, paddingHorizontal: 8 }}>
+                  <Text style={{ width: '56%', fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: '#1e293b', textTransform: 'uppercase' }}>
+                    {isEN ? 'ADVANCE NOTICE (PRIOR TO SERVICE)' : 'ANTICIPACIÓN (PREVIO AL SERVICIO)'}
+                  </Text>
+                  <Text style={{ width: '22%', fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: '#1e293b', textTransform: 'uppercase', textAlign: 'center' }}>
+                    {isEN ? 'REFUND' : 'REEMBOLSO'}
+                  </Text>
+                  <Text style={{ width: '22%', fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: '#1e293b', textTransform: 'uppercase', textAlign: 'center' }}>
+                    {isEN ? 'PENALTY' : 'PENALIDAD'}
+                  </Text>
+                </View>
+                {[
+                  { aES: 'Más de 48 horas', aEN: 'More than 48 hours', r: '100%', p: '0%' },
+                  { aES: 'Entre 24 y 48 horas', aEN: 'Between 24 and 48 hours', r: '50%', p: '50%' },
+                  { aES: 'Menos de 24 horas', aEN: 'Less than 24 hours', r: '0%', p: '100%' },
+                  { aES: 'No Show (No presentación)', aEN: 'No Show', r: '0%', p: '100%' }
+                ].map((row, idx) => (
+                  <View key={idx} style={{ flexDirection: 'row', backgroundColor: idx % 2 === 0 ? '#ffffff' : '#f8fafc', borderBottomWidth: idx < 3 ? 0.5 : 0, borderBottomColor: '#e2e8f0', paddingVertical: 5, paddingHorizontal: 8 }}>
+                    <Text style={{ width: '56%', fontSize: 8.5, color: '#0f172a' }}>{isEN ? row.aEN : row.aES}</Text>
+                    <Text style={{ width: '22%', fontSize: 8.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', textAlign: 'center' }}>{row.r}</Text>
+                    <Text style={{ width: '22%', fontSize: 8.5, color: '#475569', textAlign: 'center' }}>{row.p}</Text>
+                  </View>
+                ))}
+              </View>
+            </View>
+
+            {/* TABLA 2: TRASLADOS GRUPALES */}
+            <View wrap={false} style={{ marginBottom: 10 }}>
+              <Text style={{ fontSize: 9.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 4, textTransform: 'uppercase' }}>
+                {isEN ? 'Group Transfers (7 to 15 Passengers or Full Vans)' : 'Traslados Grupales (7 a 15 Pasajeros o Vans Completas)'}
+              </Text>
+              <View style={{ borderWidth: 1, borderColor: '#cbd5e1' }}>
+                <View style={{ flexDirection: 'row', backgroundColor: '#f1f5f9', borderBottomWidth: 1, borderBottomColor: '#94a3b8', paddingVertical: 5, paddingHorizontal: 8 }}>
+                  <Text style={{ width: '56%', fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: '#1e293b', textTransform: 'uppercase' }}>
+                    {isEN ? 'ADVANCE NOTICE (PRIOR TO SERVICE)' : 'ANTICIPACIÓN (PREVIO AL SERVICIO)'}
+                  </Text>
+                  <Text style={{ width: '22%', fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: '#1e293b', textTransform: 'uppercase', textAlign: 'center' }}>
+                    {isEN ? 'REFUND' : 'REEMBOLSO'}
+                  </Text>
+                  <Text style={{ width: '22%', fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: '#1e293b', textTransform: 'uppercase', textAlign: 'center' }}>
+                    {isEN ? 'PENALTY' : 'PENALIDAD'}
+                  </Text>
+                </View>
+                {[
+                  { aES: 'Más de 15 días', aEN: 'More than 15 days', r: '100%', p: '0%' },
+                  { aES: 'Entre 7 y 14 días', aEN: 'Between 7 and 14 days', r: '50%', p: '50%' },
+                  { aES: 'Menos de 7 días', aEN: 'Less than 7 days', r: '0%', p: '100%' }
+                ].map((row, idx) => (
+                  <View key={idx} style={{ flexDirection: 'row', backgroundColor: idx % 2 === 0 ? '#ffffff' : '#f8fafc', borderBottomWidth: idx < 2 ? 0.5 : 0, borderBottomColor: '#e2e8f0', paddingVertical: 5, paddingHorizontal: 8 }}>
+                    <Text style={{ width: '56%', fontSize: 8.5, color: '#0f172a' }}>{isEN ? row.aEN : row.aES}</Text>
+                    <Text style={{ width: '22%', fontSize: 8.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', textAlign: 'center' }}>{row.r}</Text>
+                    <Text style={{ width: '22%', fontSize: 8.5, color: '#475569', textAlign: 'center' }}>{row.p}</Text>
+                  </View>
+                ))}
+              </View>
+            </View>
+
+            {/* 3 CONDICIONES ESPECIALES: VUELOS, CLIMA, LLEGADAS TARDÍAS */}
+            <View wrap={false} style={{ flexDirection: 'row', borderWidth: 1, borderColor: '#cbd5e1', marginBottom: 10 }}>
+              <View style={{ width: '33.33%', padding: 8, borderRightWidth: 1, borderRightColor: '#cbd5e1' }}>
+                <Text style={{ fontSize: 8, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 3, textTransform: 'uppercase' }}>
+                  {isEN ? 'Canceled or Delayed Flights' : 'Vuelos Cancelados o Retrasados'}
+                </Text>
+                <Text style={{ fontSize: 7.5, color: '#334155', lineHeight: 1.35 }}>
+                  {isEN
+                    ? 'If your airline cancels or delays your flight, we will reschedule your service without penalty (subject to availability and by sending airline proof).'
+                    : 'Si tu aerolínea cancela o retrasa tu vuelo, reprogramaremos tu servicio sin penalidad (sujeto a disponibilidad y enviando el comprobante de la aerolínea).'}
+                </Text>
+              </View>
+              <View style={{ width: '33.33%', padding: 8, borderRightWidth: 1, borderRightColor: '#cbd5e1' }}>
+                <Text style={{ fontSize: 8, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 3, textTransform: 'uppercase' }}>
+                  {isEN ? 'Weather & Force Majeure' : 'Clima y Fuerza Mayor'}
+                </Text>
+                <Text style={{ fontSize: 7.5, color: '#334155', lineHeight: 1.35 }}>
+                  {isEN
+                    ? 'Official hurricane alerts issued by the government allow 100% cancellation. However, normal rain, traffic, or cloudy days do not qualify for a refund.'
+                    : 'Alertas oficiales de huracán emitidas por el gobierno permiten cancelación al 100%. Sin embargo, lluvia normal, tráfico o días nublados no generan derecho a reembolso.'}
+                </Text>
+              </View>
+              <View style={{ width: '33.34%', padding: 8 }}>
+                <Text style={{ fontSize: 8, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 3, textTransform: 'uppercase' }}>
+                  {isEN ? 'Late Arrivals & Waiting Times' : 'Llegadas Tardías y Tiempos de Espera'}
+                </Text>
+                <Text style={{ fontSize: 7.5, color: '#334155', lineHeight: 1.35 }}>
+                  {isEN
+                    ? 'At the airport, we offer 60 minutes of grace time after landing. At the hotel/villa, we offer 15 minutes of grace time. After this time without communication, the vehicle will depart and it will be considered a No Show (non-refundable).'
+                    : 'En el aeropuerto, ofrecemos 60 minutos de gracia tras el aterrizaje. En el hotel/villa, ofrecemos 15 minutos de gracia. Superado este tiempo sin comunicación, el vehículo se retirará y se considerará No Show (sin reembolso).'}
+                </Text>
+              </View>
+            </View>
+
+            {/* POLÍTICA DE TIEMPOS DE ESPERA, TOLERANCIA Y CARGOS POR DEMORA */}
+            <View wrap={false} style={{ borderWidth: 1, borderColor: '#cbd5e1', padding: 10, marginBottom: 10, backgroundColor: '#ffffff' }}>
+              <Text style={{ fontSize: 9.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 4, textTransform: 'uppercase' }}>
+                {isEN ? 'Waiting Times, Tolerance & Delay Charges' : 'Tiempos de Espera, Tolerancia y Cargos por Demora'}
+              </Text>
+              <Text style={{ fontSize: 8, color: '#334155', marginBottom: 6 }}>
+                {isEN
+                  ? 'To guarantee the punctuality and availability of our vehicles, all services are subject to the following waiting times:'
+                  : 'Para garantizar la puntualidad y disponibilidad de nuestras unidades, todos los servicios están sujetos a los siguientes tiempos de espera:'}
+              </Text>
+              <Text style={{ fontSize: 8, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 2 }}>
+                {isEN ? '1. Scheduled pick-up services' : '1. Servicios con horario de recogida programado'}
+              </Text>
+              <Text style={{ fontSize: 7.8, color: '#334155', lineHeight: 1.35, marginBottom: 5 }}>
+                {isEN
+                  ? 'Once the confirmed pick-up time arrives, 10 minutes of tolerance are granted at no extra cost. After 10 minutes, if the client requests more waiting time, an additional charge of $15 USD per 10-minute block applies (subject to driver availability, direct communication with our team/driver, and immediate payment directly to the driver in cash or card via terminal).'
+                  : 'Una vez llegada la hora de recogida confirmada por el cliente, se otorgarán 10 minutos de tolerancia sin costo adicional. Si transcurridos los 10 minutos el cliente o la persona responsable solicita más tiempo de espera, se aplicará un cargo adicional de $15 USD por cada bloque de 10 minutos adicionales (sujeto a disponibilidad del operador, comunicación directa con nuestro equipo o chofer, y liquidación en el momento directamente con el chofer en efectivo o tarjeta bancaria en terminal).'}
+              </Text>
+              <Text style={{ fontSize: 8, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 2 }}>
+                {isEN ? '2. Lack of communication or payment' : '2. Falta de comunicación o pago'}
+              </Text>
+              <Text style={{ fontSize: 7.8, color: '#334155', lineHeight: 1.35, marginBottom: 5 }}>
+                {isEN
+                  ? 'If after 10 minutes of tolerance we receive no response or the extension payment is not made, the driver is authorized to leave the location. The service will be considered a No Show and no refund will apply.'
+                  : 'Si transcurridos los 10 minutos de tolerancia no recibimos respuesta del cliente o no se realiza el pago correspondiente por la extensión de espera, el operador estará autorizado a retirarse de la ubicación. En este caso, el servicio se considerará como No Show (no presentación), por lo que no procederá ningún reembolso.'}
+              </Text>
+              <Text style={{ fontSize: 8, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 2 }}>
+                {isEN ? '3. Time extensions' : '3. Extensiones de tiempo'}
+              </Text>
+              <Text style={{ fontSize: 7.8, color: '#334155', lineHeight: 1.35 }}>
+                {isEN
+                  ? 'Additional waiting charges do not guarantee unlimited waiting time; extensions depend on operator availability and subsequent schedules. Delay charges apply per 10-minute block and are non-accumulable as credit for other services.'
+                  : 'El cobro por tiempo adicional no garantiza una espera ilimitada. Cualquier extensión estará sujeta a la disponibilidad del operador y a la programación de los siguientes servicios. Los cargos por demora se aplican por cada bloque de 10 minutos adicionales y no son acumulables como crédito para otros servicios.'}
+              </Text>
+            </View>
+
+            {/* MODIFICACIONES Y CONFIRMACIÓN DE HORARIOS */}
+            <View wrap={false} style={{ borderWidth: 1, borderColor: '#cbd5e1', padding: 10, marginBottom: 10, backgroundColor: '#ffffff' }}>
+              <Text style={{ fontSize: 9.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 4, textTransform: 'uppercase' }}>
+                {isEN ? 'Schedule Modifications & Confirmation (Transfers, Dinners, Golf & Nightlife)' : 'Modificaciones y Confirmación de Horarios (Traslados, Cenas, Golf y Nightlife)'}
+              </Text>
+              <Text style={{ fontSize: 7.8, color: '#334155', lineHeight: 1.38, marginBottom: 5 }}>
+                {isEN
+                  ? 'Any modification to the originally reserved schedule must be requested at least 72 hours in advance. For services with a pending return time, we ask the client to confirm the final pick-up time at least 2 hours in advance. Once confirmed, it becomes the official pick-up time and our waiting time policy applies.'
+                  : 'Cualquier modificación en el horario originalmente reservado deberá solicitarse con un mínimo de 72 horas de anticipación, de acuerdo con nuestras políticas de reservación. En los servicios que tengan un horario de regreso pendiente por definir, solicitamos que el cliente confirme la hora definitiva con al menos 2 horas de anticipación respecto al horario de recogida deseado. Una vez confirmada la hora de regreso, esta quedará establecida como horario oficial de recogida y comenzará a aplicarse nuestra política de tiempos de espera.'}
+              </Text>
+              <View style={{ backgroundColor: '#f8fafc', borderWidth: 1, borderColor: '#e2e8f0', padding: 8 }}>
+                <Text style={{ fontSize: 7.8, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 3 }}>
+                  {isEN ? 'IMPORTANT:' : 'IMPORTANTE:'}
+                </Text>
+                <Text style={{ fontSize: 7.5, color: '#334155', lineHeight: 1.35 }}>
+                  {isEN
+                    ? '• Once the pick-up time is confirmed, last-minute changes that delay the service again will not be accepted.\n• If a confirmed time is requested to be changed with less than 2 hours notice, it is subject to availability and not guaranteed.\n• Tolerance time starts counting from the last pick-up time confirmed and accepted by Ballard Tour Services.\n• We have no issue performing services ending late at night, even at 1:00 or 2:00 a.m., provided the schedule was coordinated in advance and conditions are respected.'
+                    : '• Una vez confirmada la hora de recogida, no se aceptarán modificaciones de último momento que impliquen retrasar nuevamente el servicio.\n• Si el cliente confirma una hora y posteriormente solicita cambiarla cuando falte menos de 2 horas, la solicitud estará sujeta a disponibilidad y no estará garantizada.\n• El tiempo de tolerancia comenzará a contar a partir de la última hora de recogida confirmada y aceptada por Ballard Tour Services.\n• No tenemos inconveniente en realizar servicios que finalicen durante la madrugada, incluso a la 1:00 o 2:00 a. m., siempre que el horario haya sido coordinado previamente y se respeten las condiciones establecidas.'}
+                </Text>
+              </View>
+            </View>
+
+            {/* PROCESO DE REEMBOLSOS Y TEMPORADA ALTA */}
+            <View wrap={false} style={{ borderWidth: 1, borderColor: '#cbd5e1', padding: 10, backgroundColor: '#f8fafc' }}>
+              <Text style={{ fontSize: 9.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 4, textTransform: 'uppercase' }}>
+                {isEN ? 'Refund Process & Peak Season' : 'Proceso de Reembolsos y Temporada Alta'}
+              </Text>
+              <Text style={{ fontSize: 7.8, color: '#334155', lineHeight: 1.38, marginBottom: 5 }}>
+                {isEN
+                  ? 'Approved refunds are issued within 5 to 10 business days. Important: Card processing fees (approx. 4% to 5% by Stripe/PayPal) are non-refundable under any circumstance, as the payment processor does not return them.'
+                  : 'Los reembolsos aprobados se emiten en un plazo de 5 a 10 días hábiles. Importante: Las comisiones de procesamiento de tarjetas (aprox. 4% al 5% por Stripe/PayPal) no son reembolsables bajo ninguna circunstancia, ya que el procesador no las devuelve.'}
+              </Text>
+              <Text style={{ fontSize: 8, fontFamily: 'Helvetica-Bold', color: '#0f172a' }}>
+                {isEN
+                  ? 'Peak Season Note: From December 15 to January 5 and Easter Week (Semana Santa), cancellations with less than 7 days advance notice are non-refundable.'
+                  : 'Nota de Temporada Alta: Durante el 15 de Diciembre al 5 de Enero y Semana Santa, las cancelaciones con menos de 7 días de anticipación no son reembolsables.'}
+              </Text>
+            </View>
           </View>
+        ) : null}
+
+        {/* PIE DE PÁGINA FIJO EN TODAS LAS PÁGINAS CON NUMERACIÓN (PÁGINA 1, 2, 3...) */}
+        <View
+          fixed
+          style={{
+            position: 'absolute',
+            bottom: 16,
+            left: 28,
+            right: 28,
+            borderWidth: 1,
+            borderColor: '#cbd5e1',
+            backgroundColor: '#f1f5f9',
+            paddingVertical: 7,
+            paddingHorizontal: 14,
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center'
+          }}
+        >
+          <Text style={{ fontSize: 8, color: '#334155', fontFamily: 'Helvetica-Bold' }}>
+            Tel: +52 612 194 3286  |  reservationballard@gmail.com  |  www.caboprivateairporttransfers.com
+          </Text>
+          <Text
+            style={{ fontSize: 8, color: '#0f172a', fontFamily: 'Helvetica-Bold' }}
+            render={({ pageNumber, totalPages }) =>
+              isEN ? `Page ${pageNumber} of ${totalPages}` : `Página ${pageNumber} de ${totalPages}`
+            }
+          />
         </View>
       </Page>
     </Document>
@@ -504,6 +729,7 @@ export default function Presupuestos({
     moneda: 'USD', // 'USD' | 'MXN'
     tipoCambio: getInitialTipoCambio(),
     mostrarEquivalenteMXN: true,
+    incluirPoliticasCancelacion: false,
     modoVisualizacionPrecio: 'TOTAL', // 'TOTAL' | 'INDIVIDUAL' | 'AMBOS'
     notasPersonalizadas: '',
 
@@ -2898,7 +3124,7 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                         </div>
 
                         {/* Checkbox para mostrar/ocultar en el boleto */}
-                        <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
+                        <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
                           <label className="flex items-center gap-2 text-[11px] font-semibold text-slate-600 cursor-pointer select-none hover:text-slate-900">
                             <input
                               type="checkbox"
@@ -2910,6 +3136,21 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                               {idioma === 'EN' 
                                 ? 'Show currency conversion & exchange rate on ticket/PDF' 
                                 : 'Mostrar desglose con Tipo de Cambio en el boleto / PDF'
+                              }
+                            </span>
+                          </label>
+
+                          <label className="flex items-center gap-2 text-[11px] font-bold text-slate-800 cursor-pointer select-none hover:text-slate-950 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2">
+                            <input
+                              type="checkbox"
+                              checked={!!cotizacion.incluirPoliticasCancelacion}
+                              onChange={(e) => handleCotizacionChange('incluirPoliticasCancelacion', e.target.checked)}
+                              className="w-4 h-4 text-slate-900 rounded border-slate-300 focus:ring-slate-900"
+                            />
+                            <span>
+                              {idioma === 'EN'
+                                ? 'Include Cancellation Policies (attached pages with header & page numbers)'
+                                : 'Incluir Políticas de Cancelación en el presupuesto / PDF (páginas 2, 3...)'
                               }
                             </span>
                           </label>
@@ -3334,6 +3575,24 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                   Al presionar PDF, el presupuesto se guarda automáticamente en el historial con su folio. En celular abrirá el menú para compartir y en PC se descargará en Descargas.
                 </p>
               </div>
+
+              {/* CASILLA RÁPIDA: INCLUIR POLÍTICAS DE CANCELACIÓN EN EL PDF */}
+              <label className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 cursor-pointer select-none transition-colors">
+                <input
+                  type="checkbox"
+                  checked={!!cotizacion.incluirPoliticasCancelacion}
+                  onChange={(e) => handleCotizacionChange('incluirPoliticasCancelacion', e.target.checked)}
+                  className="w-4 h-4 text-slate-900 rounded border-slate-400 focus:ring-slate-900"
+                />
+                <div className="text-xs">
+                  <div className="font-bold text-slate-900">
+                    Incluir Políticas de Cancelación en el PDF
+                  </div>
+                  <div className="text-[11px] text-slate-500">
+                    Anexa las políticas oficiales con el mismo encabezado y numeración (Página 2, 3...).
+                  </div>
+                </div>
+              </label>
 
               {/* BOTÓN PRINCIPAL: GUARDAR EN PDF (AUTO-GUARDA EN HISTORIAL + COMPARTE EN MÓVIL / DESCARGA EN PC) */}
               <button
@@ -3897,10 +4156,60 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                         <span style={{ marginRight: '18px' }}>Tel: +52 612 194 3286</span>
                         <span style={{ marginRight: '18px' }}>reservationballard@gmail.com</span>
                         <span>www.caboprivateairporttransfers.com</span>
+                        {cotizacion.incluirPoliticasCancelacion && (
+                          <span style={{ marginLeft: '18px', color: '#475569' }}>
+                            | {idioma === 'EN' ? 'Page 1 of 2' : 'Página 1 de 2'}
+                          </span>
+                        )}
                       </td>
                     </tr>
                   </tbody>
                 </table>
+
+                {/* VISTA PREVIA DE PÁGINA 2: POLÍTICAS DE CANCELACIÓN (SI ESTÁ ACTIVADA LA CASILLA) */}
+                {cotizacion.incluirPoliticasCancelacion && (
+                  <div style={{ borderTop: '6px solid #e2e8f0', backgroundColor: '#ffffff' }}>
+                    <table style={{ backgroundColor: '#ffffff', color: '#0f172a', width: '100%', borderCollapse: 'collapse', borderBottom: '2px solid #0f172a' }}>
+                      <tbody>
+                        <tr>
+                          <td style={{ padding: '14px 24px', width: '62%', verticalAlign: 'middle', border: 'none' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                              <img src="/logo-cabo-icono.png" alt="Cabo Private Transportation" style={{ height: '44px', width: 'auto', objectFit: 'contain' }} />
+                              <div style={{ lineHeight: 1.05 }}>
+                                <div style={{ fontSize: '18px', fontWeight: 800 }}>
+                                  <span style={{ color: '#000000' }}>Cabo </span>
+                                  <span style={{ color: '#B2BFD0' }}>Private</span>
+                                </div>
+                                <div style={{ fontSize: '16px', fontWeight: 800, color: '#B2BFD0' }}>Transportation</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td style={{ padding: '14px 24px', textAlign: 'right', width: '38%', verticalAlign: 'middle', border: 'none' }}>
+                            <p style={{ margin: 0, fontSize: '12px', color: '#0f172a', fontFamily: 'monospace', fontWeight: 'bold' }}>
+                              {t.folioLabel} {cotizacion.numeroTicket || cotizacion.folio}
+                            </p>
+                            <p style={{ margin: '2px 0 0 0', fontSize: '11px', color: '#475569' }}>
+                              {idioma === 'EN' ? 'Cancellation Policies (Attached)' : 'Políticas de Cancelación (Anexo)'}
+                            </p>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <div style={{ padding: '18px 24px', fontSize: '11.5px', color: '#334155', lineHeight: 1.45 }}>
+                      <h3 style={{ color: '#0f172a', margin: '0 0 8px 0', fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', borderBottom: '1.5px solid #0f172a', paddingBottom: '4px' }}>
+                        {idioma === 'EN' ? 'Cancellation Policies, Waiting Times & Schedule Changes' : 'Políticas de Cancelación, Tiempos de Espera y Modificaciones'}
+                      </h3>
+                      <p style={{ margin: '0 0 8px 0' }}>
+                        {idioma === 'EN'
+                          ? 'Includes Individual Transfers (1–6 pax), Group Transfers (7–15 pax), Canceled/Delayed Flights, Weather, Waiting Times ($15 USD / 10 min after tolerance), Schedule Modifications (72h / 2h confirmation), Refunds (5–10 business days), and Peak Season.'
+                          : 'Incluye tablas de Traslados Individuales (1 a 6 pax) y Grupales (7 a 15 pax), Vuelos Cancelados/Retrasados, Clima, Tiempos de Espera ($15 USD c/10 min), Modificaciones de Horario (72h / confirmación 2h), Proceso de Reembolsos y Temporada Alta.'}
+                      </p>
+                      <div style={{ textAlign: 'right', fontSize: '11px', fontWeight: 'bold', color: '#0f172a' }}>
+                        {idioma === 'EN' ? 'Page 2 of 2 (Auto-numbered in PDF)' : 'Página 2 de 2 (Numeración automática en PDF)'}
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>
