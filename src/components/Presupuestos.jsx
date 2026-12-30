@@ -4370,7 +4370,7 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                 {cotizacion.incluirFotosSUV && (
                   <div style={{ borderTop: '6px solid #e2e8f0', backgroundColor: '#ffffff', padding: '18px 24px' }}>
                     <h3 style={{ color: '#0f172a', margin: '0 0 10px 0', fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', borderBottom: '1.5px solid #0f172a', paddingBottom: '4px' }}>
-                      {idioma === 'EN' ? 'Vehicle Gallery — SUV (Extra Page)' : 'Galería de Vehículo — SUV (Hoja Extra)'}
+                      {idioma === 'EN' ? 'Vehicle Gallery — SUV' : 'Galería de Vehículo — SUV'}
                     </h3>
                     <div style={{ fontSize: '11px', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', marginBottom: '6px' }}>
                       {idioma === 'EN' ? 'SUV EXTERIOR' : 'EXTERIOR SUV'}
@@ -4395,7 +4395,7 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                 {cotizacion.incluirFotosVAN && (
                   <div style={{ borderTop: '6px solid #e2e8f0', backgroundColor: '#ffffff', padding: '18px 24px' }}>
                     <h3 style={{ color: '#0f172a', margin: '0 0 10px 0', fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', borderBottom: '1.5px solid #0f172a', paddingBottom: '4px' }}>
-                      {idioma === 'EN' ? 'Vehicle Gallery — VAN (Extra Page)' : 'Galería de Vehículo — VAN (Hoja Extra)'}
+                      {idioma === 'EN' ? 'Vehicle Gallery — VAN' : 'Galería de Vehículo — VAN'}
                     </h3>
                     <div style={{ fontSize: '11px', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', marginBottom: '6px' }}>
                       {idioma === 'EN' ? 'VAN EXTERIOR' : 'EXTERIOR VAN'}
