@@ -403,218 +403,370 @@ const PresupuestoPDFDocument = ({ cotizacion, idioma, formatearMetodoPago, logoS
           </View>
         </View>
 
-        {/* PÁGINAS ADICIONALES: POLÍTICAS DE CANCELACIÓN (OPCIONAL) */}
+        {/* PÁGINAS ADICIONALES: POLÍTICAS DE CANCELACIÓN Y TIEMPOS DE ESPERA (OPCIONAL) */}
         {cotizacion.incluirPoliticasCancelacion ? (
-          <View break style={{ borderWidth: 1, borderColor: '#94a3b8', padding: 16 }}>
-            {/* TÍTULO PRINCIPAL DE POLÍTICAS */}
-            <View style={{ borderBottomWidth: 1.5, borderBottomColor: '#0f172a', paddingBottom: 5, marginBottom: 10 }}>
-              <Text style={{ fontSize: 12, fontFamily: 'Helvetica-Bold', color: '#0f172a', textTransform: 'uppercase' }}>
-                {isEN ? 'CANCELLATION POLICIES, WAITING TIMES & SCHEDULE CHANGES' : 'POLÍTICAS DE CANCELACIÓN, TIEMPOS DE ESPERA Y MODIFICACIONES'}
-              </Text>
-              <Text style={{ fontSize: 8.5, color: '#475569', marginTop: 2 }}>
-                {isEN
-                  ? 'Transparency and clarity in your reservations and refunds.'
-                  : 'Transparencia y claridad en tus reservas y reembolsos.'}
-              </Text>
-            </View>
+          <>
+            {/* PÁGINA 1 DE POLÍTICAS: CANCELACIÓN, COBERTURA Y ASIGNACIÓN SUV */}
+            <View break style={{ paddingTop: 4 }}>
+              {/* ENCABEZADO PRINCIPAL */}
+              <View style={{ marginBottom: 12 }}>
+                <Text style={{ fontSize: 17, fontFamily: 'Helvetica-Bold', color: '#003f66' }}>
+                  {isEN ? 'Cancellation Policies' : 'Políticas de Cancelación'}
+                </Text>
+                <Text style={{ fontSize: 9, color: '#475569', marginTop: 2 }}>
+                  {isEN
+                    ? 'Transparency and clarity in your reservations and refunds.'
+                    : 'Transparencia y claridad en tus reservas y reembolsos.'}
+                </Text>
+              </View>
 
-            {/* INTRODUCCIÓN Y CANALES OFICIALES */}
-            <View wrap={false} style={{ backgroundColor: '#f8fafc', borderWidth: 1, borderColor: '#cbd5e1', padding: 10, marginBottom: 10 }}>
-              <Text style={{ fontSize: 8.5, color: '#334155', lineHeight: 1.4, textAlign: 'justify', marginBottom: 6 }}>
-                {isEN
-                  ? 'These Policies are an integral part of our Terms and Conditions. Upon receiving a confirmation code, these policies take effect. Our goal is to be fair with your investment and with the time of our drivers.'
-                  : 'Las presentes Políticas forman parte integral de nuestros Términos y Condiciones. Al recibir un código de confirmación, estas políticas entran en vigor. Nuestro objetivo es ser justos con tu inversión y con el tiempo de nuestros operadores.'}
-              </Text>
-              <Text style={{ fontSize: 8, fontFamily: 'Helvetica-Bold', color: '#0f172a' }}>
-                {isEN ? 'Official cancellation channels: ' : 'Canales oficiales para cancelaciones: '}
-                <Text style={{ fontFamily: 'Helvetica', color: '#334155' }}>WhatsApp: +52 612 194 3286  |  reservationballard@gmail.com</Text>
-              </Text>
-            </View>
-
-            {/* TABLA 1: TRASLADOS INDIVIDUALES */}
-            <View wrap={false} style={{ marginBottom: 10 }}>
-              <Text style={{ fontSize: 9.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 4, textTransform: 'uppercase' }}>
-                {isEN ? 'Individual Transfers (1 to 6 Passengers)' : 'Traslados Individuales (1 a 6 Pasajeros)'}
-              </Text>
-              <View style={{ borderWidth: 1, borderColor: '#cbd5e1' }}>
-                <View style={{ flexDirection: 'row', backgroundColor: '#f1f5f9', borderBottomWidth: 1, borderBottomColor: '#94a3b8', paddingVertical: 5, paddingHorizontal: 8 }}>
-                  <Text style={{ width: '56%', fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: '#1e293b', textTransform: 'uppercase' }}>
-                    {isEN ? 'ADVANCE NOTICE (PRIOR TO SERVICE)' : 'ANTICIPACIÓN (PREVIO AL SERVICIO)'}
-                  </Text>
-                  <Text style={{ width: '22%', fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: '#1e293b', textTransform: 'uppercase', textAlign: 'center' }}>
-                    {isEN ? 'REFUND' : 'REEMBOLSO'}
-                  </Text>
-                  <Text style={{ width: '22%', fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: '#1e293b', textTransform: 'uppercase', textAlign: 'center' }}>
-                    {isEN ? 'PENALTY' : 'PENALIDAD'}
+              {/* BANNER DE INTRODUCCIÓN Y CANALES OFICIALES */}
+              <View wrap={false} style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#f8fafc', borderWidth: 1, borderColor: '#e2e8f0', borderRadius: 8, paddingVertical: 10, paddingHorizontal: 12, marginBottom: 14 }}>
+                <View style={{ width: '64%', paddingRight: 10 }}>
+                  <Text style={{ fontSize: 8, color: '#334155', lineHeight: 1.4 }}>
+                    {isEN
+                      ? 'These Policies are an integral part of our Terms and Conditions and take effect upon receiving your confirmation code, protecting your investment and our drivers\' time.'
+                      : 'Las presentes Políticas forman parte integral de nuestros Términos y Condiciones y entran en vigor al recibir tu código de confirmación, cuidando tu inversión y el tiempo de nuestros operadores.'}
                   </Text>
                 </View>
-                {[
-                  { aES: 'Más de 48 horas', aEN: 'More than 48 hours', r: '100%', p: '0%' },
-                  { aES: 'Entre 24 y 48 horas', aEN: 'Between 24 and 48 hours', r: '50%', p: '50%' },
-                  { aES: 'Menos de 24 horas', aEN: 'Less than 24 hours', r: '0%', p: '100%' },
-                  { aES: 'No Show (No presentación)', aEN: 'No Show', r: '0%', p: '100%' }
-                ].map((row, idx) => (
-                  <View key={idx} style={{ flexDirection: 'row', backgroundColor: idx % 2 === 0 ? '#ffffff' : '#f8fafc', borderBottomWidth: idx < 3 ? 0.5 : 0, borderBottomColor: '#e2e8f0', paddingVertical: 5, paddingHorizontal: 8 }}>
-                    <Text style={{ width: '56%', fontSize: 8.5, color: '#0f172a' }}>{isEN ? row.aEN : row.aES}</Text>
-                    <Text style={{ width: '22%', fontSize: 8.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', textAlign: 'center' }}>{row.r}</Text>
-                    <Text style={{ width: '22%', fontSize: 8.5, color: '#475569', textAlign: 'center' }}>{row.p}</Text>
-                  </View>
-                ))}
-              </View>
-            </View>
-
-            {/* TABLA 2: TRASLADOS GRUPALES */}
-            <View wrap={false} style={{ marginBottom: 10 }}>
-              <Text style={{ fontSize: 9.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 4, textTransform: 'uppercase' }}>
-                {isEN ? 'Group Transfers (7 to 15 Passengers or Full Vans)' : 'Traslados Grupales (7 a 15 Pasajeros o Vans Completas)'}
-              </Text>
-              <View style={{ borderWidth: 1, borderColor: '#cbd5e1' }}>
-                <View style={{ flexDirection: 'row', backgroundColor: '#f1f5f9', borderBottomWidth: 1, borderBottomColor: '#94a3b8', paddingVertical: 5, paddingHorizontal: 8 }}>
-                  <Text style={{ width: '56%', fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: '#1e293b', textTransform: 'uppercase' }}>
-                    {isEN ? 'ADVANCE NOTICE (PRIOR TO SERVICE)' : 'ANTICIPACIÓN (PREVIO AL SERVICIO)'}
+                <View style={{ width: '36%', alignItems: 'flex-end' }}>
+                  <Text style={{ fontSize: 8, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 2 }}>
+                    WhatsApp: +52 612 194 3286
                   </Text>
-                  <Text style={{ width: '22%', fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: '#1e293b', textTransform: 'uppercase', textAlign: 'center' }}>
-                    {isEN ? 'REFUND' : 'REEMBOLSO'}
-                  </Text>
-                  <Text style={{ width: '22%', fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: '#1e293b', textTransform: 'uppercase', textAlign: 'center' }}>
-                    {isEN ? 'PENALTY' : 'PENALIDAD'}
+                  <Text style={{ fontSize: 7.8, fontFamily: 'Helvetica-Bold', color: '#334155' }}>
+                    reservationballard@gmail.com
                   </Text>
                 </View>
-                {[
-                  { aES: 'Más de 15 días', aEN: 'More than 15 days', r: '100%', p: '0%' },
-                  { aES: 'Entre 7 y 14 días', aEN: 'Between 7 and 14 days', r: '50%', p: '50%' },
-                  { aES: 'Menos de 7 días', aEN: 'Less than 7 days', r: '0%', p: '100%' }
-                ].map((row, idx) => (
-                  <View key={idx} style={{ flexDirection: 'row', backgroundColor: idx % 2 === 0 ? '#ffffff' : '#f8fafc', borderBottomWidth: idx < 2 ? 0.5 : 0, borderBottomColor: '#e2e8f0', paddingVertical: 5, paddingHorizontal: 8 }}>
-                    <Text style={{ width: '56%', fontSize: 8.5, color: '#0f172a' }}>{isEN ? row.aEN : row.aES}</Text>
-                    <Text style={{ width: '22%', fontSize: 8.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', textAlign: 'center' }}>{row.r}</Text>
-                    <Text style={{ width: '22%', fontSize: 8.5, color: '#475569', textAlign: 'center' }}>{row.p}</Text>
+              </View>
+
+              {/* TABLAS LADO A LADO: INDIVIDUALES Y GRUPALES */}
+              <View wrap={false} style={{ flexDirection: 'row', marginBottom: 14 }}>
+                {/* TABLA 1: TRASLADOS INDIVIDUALES */}
+                <View style={{ width: '49%', marginRight: '2%' }}>
+                  <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+                    <Text style={{ fontSize: 10.5, fontFamily: 'Helvetica-Bold', color: '#0f172a' }}>
+                      {isEN ? 'Individual Transfers' : 'Traslados Individuales'}
+                    </Text>
+                    <View style={{ backgroundColor: '#f1f5f9', borderRadius: 10, paddingVertical: 2, paddingHorizontal: 7 }}>
+                      <Text style={{ fontSize: 7, fontFamily: 'Helvetica-Bold', color: '#475569' }}>
+                        {isEN ? '1 to 6 pax' : '1 a 6 pasajeros'}
+                      </Text>
+                    </View>
                   </View>
-                ))}
-              </View>
-            </View>
+                  <View style={{ borderWidth: 1, borderColor: '#e2e8f0', borderRadius: 8, overflow: 'hidden', backgroundColor: '#ffffff' }}>
+                    <View style={{ flexDirection: 'row', backgroundColor: '#f8fafc', borderBottomWidth: 1, borderBottomColor: '#e2e8f0', paddingVertical: 6, paddingHorizontal: 8 }}>
+                      <Text style={{ width: '48%', fontSize: 7, fontFamily: 'Helvetica-Bold', color: '#475569', textTransform: 'uppercase' }}>
+                        {isEN ? 'ADVANCE NOTICE' : 'ANTICIPACIÓN'}
+                      </Text>
+                      <Text style={{ width: '26%', fontSize: 7, fontFamily: 'Helvetica-Bold', color: '#475569', textTransform: 'uppercase', textAlign: 'center' }}>
+                        {isEN ? 'REFUND' : 'REEMBOLSO'}
+                      </Text>
+                      <Text style={{ width: '26%', fontSize: 7, fontFamily: 'Helvetica-Bold', color: '#475569', textTransform: 'uppercase', textAlign: 'center' }}>
+                        {isEN ? 'PENALTY' : 'PENALIDAD'}
+                      </Text>
+                    </View>
+                    {[
+                      { aES: 'Más de 48 horas', aEN: 'More than 48 hours', r: '100%', p: '0%', bg: '#dcfce7', fg: '#166534' },
+                      { aES: 'Entre 24 y 48 horas', aEN: '24 to 48 hours', r: '50%', p: '50%', bg: '#fef3c7', fg: '#92400e' },
+                      { aES: 'Menos de 24 horas', aEN: 'Less than 24 hours', r: '0%', p: '100%', bg: '#fee2e2', fg: '#991b1b' },
+                      { aES: 'No Show (No presentación)', aEN: 'No Show', r: '0%', p: '100%', bg: '#fee2e2', fg: '#991b1b' }
+                    ].map((row, idx) => (
+                      <View key={idx} style={{ flexDirection: 'row', alignItems: 'center', borderBottomWidth: idx < 3 ? 0.5 : 0, borderBottomColor: '#f1f5f9', paddingVertical: 6, paddingHorizontal: 8 }}>
+                        <Text style={{ width: '48%', fontSize: 7.8, color: '#1e293b' }}>{isEN ? row.aEN : row.aES}</Text>
+                        <View style={{ width: '26%', alignItems: 'center' }}>
+                          <View style={{ backgroundColor: row.bg, borderRadius: 10, paddingVertical: 2, paddingHorizontal: 7 }}>
+                            <Text style={{ fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: row.fg }}>{row.r}</Text>
+                          </View>
+                        </View>
+                        <Text style={{ width: '26%', fontSize: 7.8, color: '#475569', textAlign: 'center' }}>{row.p}</Text>
+                      </View>
+                    ))}
+                  </View>
+                </View>
 
-            {/* 3 CONDICIONES ESPECIALES: VUELOS, CLIMA, LLEGADAS TARDÍAS */}
-            <View wrap={false} style={{ flexDirection: 'row', borderWidth: 1, borderColor: '#cbd5e1', marginBottom: 10 }}>
-              <View style={{ width: '33.33%', padding: 8, borderRightWidth: 1, borderRightColor: '#cbd5e1' }}>
-                <Text style={{ fontSize: 8, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 3, textTransform: 'uppercase' }}>
-                  {isEN ? 'Canceled or Delayed Flights' : 'Vuelos Cancelados o Retrasados'}
+                {/* TABLA 2: TRASLADOS GRUPALES */}
+                <View style={{ width: '49%' }}>
+                  <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+                    <Text style={{ fontSize: 10.5, fontFamily: 'Helvetica-Bold', color: '#0f172a' }}>
+                      {isEN ? 'Group Transfers' : 'Traslados Grupales'}
+                    </Text>
+                    <View style={{ backgroundColor: '#f1f5f9', borderRadius: 10, paddingVertical: 2, paddingHorizontal: 7 }}>
+                      <Text style={{ fontSize: 7, fontFamily: 'Helvetica-Bold', color: '#475569' }}>
+                        {isEN ? '7 to 15 pax or Vans' : '7 a 15 pax o Vans'}
+                      </Text>
+                    </View>
+                  </View>
+                  <View style={{ borderWidth: 1, borderColor: '#e2e8f0', borderRadius: 8, overflow: 'hidden', backgroundColor: '#ffffff' }}>
+                    <View style={{ flexDirection: 'row', backgroundColor: '#f8fafc', borderBottomWidth: 1, borderBottomColor: '#e2e8f0', paddingVertical: 6, paddingHorizontal: 8 }}>
+                      <Text style={{ width: '48%', fontSize: 7, fontFamily: 'Helvetica-Bold', color: '#475569', textTransform: 'uppercase' }}>
+                        {isEN ? 'ADVANCE NOTICE' : 'ANTICIPACIÓN'}
+                      </Text>
+                      <Text style={{ width: '26%', fontSize: 7, fontFamily: 'Helvetica-Bold', color: '#475569', textTransform: 'uppercase', textAlign: 'center' }}>
+                        {isEN ? 'REFUND' : 'REEMBOLSO'}
+                      </Text>
+                      <Text style={{ width: '26%', fontSize: 7, fontFamily: 'Helvetica-Bold', color: '#475569', textTransform: 'uppercase', textAlign: 'center' }}>
+                        {isEN ? 'PENALTY' : 'PENALIDAD'}
+                      </Text>
+                    </View>
+                    {[
+                      { aES: 'Más de 15 días', aEN: 'More than 15 days', r: '100%', p: '0%', bg: '#dcfce7', fg: '#166534' },
+                      { aES: 'Entre 7 y 14 días', aEN: '7 to 14 days', r: '50%', p: '50%', bg: '#fef3c7', fg: '#92400e' },
+                      { aES: 'Menos de 7 días', aEN: 'Less than 7 days', r: '0%', p: '100%', bg: '#fee2e2', fg: '#991b1b' }
+                    ].map((row, idx) => (
+                      <View key={idx} style={{ flexDirection: 'row', alignItems: 'center', borderBottomWidth: idx < 2 ? 0.5 : 0, borderBottomColor: '#f1f5f9', paddingVertical: 6, paddingHorizontal: 8 }}>
+                        <Text style={{ width: '48%', fontSize: 7.8, color: '#1e293b' }}>{isEN ? row.aEN : row.aES}</Text>
+                        <View style={{ width: '26%', alignItems: 'center' }}>
+                          <View style={{ backgroundColor: row.bg, borderRadius: 10, paddingVertical: 2, paddingHorizontal: 7 }}>
+                            <Text style={{ fontSize: 7.5, fontFamily: 'Helvetica-Bold', color: row.fg }}>{row.r}</Text>
+                          </View>
+                        </View>
+                        <Text style={{ width: '26%', fontSize: 7.8, color: '#475569', textAlign: 'center' }}>{row.p}</Text>
+                      </View>
+                    ))}
+                  </View>
+                </View>
+              </View>
+
+              {/* COBERTURA Y LLEGADAS (3 TARJETAS) */}
+              <View wrap={false} style={{ marginBottom: 14 }}>
+                <Text style={{ fontSize: 11.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 8 }}>
+                  {isEN ? 'Coverage & Arrivals' : 'Cobertura y Llegadas'}
                 </Text>
-                <Text style={{ fontSize: 7.5, color: '#334155', lineHeight: 1.35 }}>
+                <View style={{ flexDirection: 'row' }}>
+                  <View style={{ width: '32%', marginRight: '2%', borderWidth: 1, borderColor: '#e2e8f0', borderRadius: 8, padding: 10, backgroundColor: '#ffffff' }}>
+                    <Text style={{ fontSize: 8.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 5 }}>
+                      {isEN ? 'Canceled or Delayed Flights' : 'Vuelos y retrasos'}
+                    </Text>
+                    <Text style={{ fontSize: 7.6, color: '#475569', lineHeight: 1.4 }}>
+                      {isEN
+                        ? 'If your airline cancels or delays your flight, we will reschedule your service without penalty (subject to availability and by sending airline proof).'
+                        : 'Si tu aerolínea cancela o retrasa tu vuelo, reprogramaremos tu servicio sin penalidad (sujeto a disponibilidad y enviando el comprobante de la aerolínea).'}
+                    </Text>
+                  </View>
+                  <View style={{ width: '32%', marginRight: '2%', borderWidth: 1, borderColor: '#e2e8f0', borderRadius: 8, padding: 10, backgroundColor: '#ffffff' }}>
+                    <Text style={{ fontSize: 8.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 5 }}>
+                      {isEN ? 'Weather & Force Majeure' : 'Clima y fuerza mayor'}
+                    </Text>
+                    <Text style={{ fontSize: 7.6, color: '#475569', lineHeight: 1.4 }}>
+                      {isEN
+                        ? 'Official hurricane alerts issued by the government allow 100% cancellation. However, normal rain, traffic, or cloudy days do not qualify for a refund.'
+                        : 'Alertas oficiales de huracán emitidas por el gobierno permiten cancelación al 100%. Sin embargo, lluvia normal, tráfico o días nublados no generan derecho a reembolso.'}
+                    </Text>
+                  </View>
+                  <View style={{ width: '32%', borderWidth: 1, borderColor: '#e2e8f0', borderRadius: 8, padding: 10, backgroundColor: '#ffffff' }}>
+                    <Text style={{ fontSize: 8.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 5 }}>
+                      {isEN ? 'Grace Times' : 'Tiempos de gracia'}
+                    </Text>
+                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: 5 }}>
+                      <View style={{ backgroundColor: '#dbeafe', borderRadius: 8, paddingVertical: 2, paddingHorizontal: 6, marginRight: 4, marginBottom: 3 }}>
+                        <Text style={{ fontSize: 6.8, fontFamily: 'Helvetica-Bold', color: '#1e40af' }}>
+                          {isEN ? '60 min airport' : '60 min aeropuerto'}
+                        </Text>
+                      </View>
+                      <View style={{ backgroundColor: '#dbeafe', borderRadius: 8, paddingVertical: 2, paddingHorizontal: 6, marginBottom: 3 }}>
+                        <Text style={{ fontSize: 6.8, fontFamily: 'Helvetica-Bold', color: '#1e40af' }}>
+                          {isEN ? '15 min hotel/villa' : '15 min hotel/villa'}
+                        </Text>
+                      </View>
+                    </View>
+                    <Text style={{ fontSize: 7.6, color: '#475569', lineHeight: 1.4 }}>
+                      {isEN
+                        ? 'After landing at the airport or scheduled pick-up at hotel/villa. After this time without communication, the vehicle will depart as a No Show (non-refundable).'
+                        : 'Tras el aterrizaje en aeropuerto o cita en hotel/villa. Superado este tiempo sin comunicación, el vehículo se retirará y se considerará No Show (sin reembolso).'}
+                    </Text>
+                  </View>
+                </View>
+              </View>
+
+              {/* ASIGNACIÓN DE VEHÍCULOS (SUV) */}
+              <View wrap={false} style={{ borderWidth: 1, borderColor: '#e2e8f0', borderRadius: 8, padding: 10, backgroundColor: '#f8fafc' }}>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
+                  <Text style={{ fontSize: 9, fontFamily: 'Helvetica-Bold', color: '#0f172a' }}>
+                    {isEN ? 'Vehicle Assignment (SUV)' : 'Asignación de Vehículos (SUV)'}
+                  </Text>
+                  <View style={{ backgroundColor: '#e2e8f0', borderRadius: 8, paddingVertical: 2, paddingHorizontal: 7 }}>
+                    <Text style={{ fontSize: 6.8, fontFamily: 'Helvetica-Bold', color: '#334155' }}>
+                      Suburban / Expedition
+                    </Text>
+                  </View>
+                </View>
+                <Text style={{ fontSize: 7.8, color: '#475569', lineHeight: 1.4 }}>
                   {isEN
-                    ? 'If your airline cancels or delays your flight, we will reschedule your service without penalty (subject to availability and by sending airline proof).'
-                    : 'Si tu aerolínea cancela o retrasa tu vuelo, reprogramaremos tu servicio sin penalidad (sujeto a disponibilidad y enviando el comprobante de la aerolínea).'}
+                    ? 'When booking an SUV vehicle, assignment is made by vehicle category rather than a specific make or model. Therefore, we cannot guarantee whether the assigned unit will be a Chevrolet Suburban or a Ford Expedition; either model may be provided depending on operational availability, always maintaining the same level of comfort, capacity, and service quality.'
+                    : 'Al reservar un servicio en vehículo tipo SUV, la asignación se realiza por categoría y no por marca o modelo específico. Por lo tanto, no se garantiza si la unidad asignada será Chevrolet Suburban o Ford Expedition; cualquiera de los dos modelos podrá ser proporcionado según disponibilidad operativa, manteniendo siempre el mismo nivel de comodidad, capacidad y calidad de servicio.'}
                 </Text>
               </View>
-              <View style={{ width: '33.33%', padding: 8, borderRightWidth: 1, borderRightColor: '#cbd5e1' }}>
-                <Text style={{ fontSize: 8, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 3, textTransform: 'uppercase' }}>
-                  {isEN ? 'Weather & Force Majeure' : 'Clima y Fuerza Mayor'}
+            </View>
+
+            {/* PÁGINA 2 DE POLÍTICAS: TIEMPOS DE ESPERA, MODIFICACIONES, REEMBOLSOS Y TEMPORADA ALTA */}
+            <View break style={{ paddingTop: 4 }}>
+              {/* ENCABEZADO PRINCIPAL */}
+              <View style={{ marginBottom: 12 }}>
+                <Text style={{ fontSize: 17, fontFamily: 'Helvetica-Bold', color: '#003f66' }}>
+                  {isEN ? 'Waiting Times & Schedule Changes' : 'Tiempos de Espera y Modificaciones'}
                 </Text>
-                <Text style={{ fontSize: 7.5, color: '#334155', lineHeight: 1.35 }}>
+                <Text style={{ fontSize: 8.5, color: '#475569', marginTop: 2 }}>
                   {isEN
-                    ? 'Official hurricane alerts issued by the government allow 100% cancellation. However, normal rain, traffic, or cloudy days do not qualify for a refund.'
-                    : 'Alertas oficiales de huracán emitidas por el gobierno permiten cancelación al 100%. Sin embargo, lluvia normal, tráfico o días nublados no generan derecho a reembolso.'}
+                    ? 'To guarantee the punctuality and availability of our vehicles, all services are subject to the following conditions:'
+                    : 'Para garantizar la puntualidad y disponibilidad de nuestras unidades, todos los servicios están sujetos a las siguientes condiciones:'}
                 </Text>
               </View>
-              <View style={{ width: '33.34%', padding: 8 }}>
-                <Text style={{ fontSize: 8, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 3, textTransform: 'uppercase' }}>
-                  {isEN ? 'Late Arrivals & Waiting Times' : 'Llegadas Tardías y Tiempos de Espera'}
-                </Text>
-                <Text style={{ fontSize: 7.5, color: '#334155', lineHeight: 1.35 }}>
-                  {isEN
-                    ? 'At the airport, we offer 60 minutes of grace time after landing. At the hotel/villa, we offer 15 minutes of grace time. After this time without communication, the vehicle will depart and it will be considered a No Show (non-refundable).'
-                    : 'En el aeropuerto, ofrecemos 60 minutos de gracia tras el aterrizaje. En el hotel/villa, ofrecemos 15 minutos de gracia. Superado este tiempo sin comunicación, el vehículo se retirará y se considerará No Show (sin reembolso).'}
-                </Text>
+
+              {/* 3 TARJETAS DE TIEMPOS DE ESPERA */}
+              <View wrap={false} style={{ flexDirection: 'row', marginBottom: 8 }}>
+                <View style={{ width: '32%', marginRight: '2%', borderWidth: 1, borderColor: '#e2e8f0', borderRadius: 8, padding: 10, backgroundColor: '#ffffff' }}>
+                  <Text style={{ fontSize: 15, fontFamily: 'Helvetica-Bold', color: '#003f66', marginBottom: 4 }}>10 min</Text>
+                  <Text style={{ fontSize: 8.2, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 4 }}>
+                    {isEN ? 'Free tolerance' : 'Tolerancia sin costo'}
+                  </Text>
+                  <Text style={{ fontSize: 7.5, color: '#475569', lineHeight: 1.4 }}>
+                    {isEN
+                      ? 'Once the confirmed pick-up time arrives, 10 minutes of courtesy tolerance are granted at no extra cost for scheduled pick-up services.'
+                      : 'Cortesía a partir de la hora de recogida confirmada por el cliente en servicios con horario programado.'}
+                  </Text>
+                </View>
+
+                <View style={{ width: '32%', marginRight: '2%', borderWidth: 1, borderColor: '#e2e8f0', borderRadius: 8, padding: 10, backgroundColor: '#ffffff' }}>
+                  <Text style={{ fontSize: 15, fontFamily: 'Helvetica-Bold', color: '#003f66', marginBottom: 4 }}>$15 USD</Text>
+                  <Text style={{ fontSize: 8.2, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 4 }}>
+                    {isEN ? 'Per extra 10-min block' : 'Por cada 10 min extra'}
+                  </Text>
+                  <Text style={{ fontSize: 7.5, color: '#475569', lineHeight: 1.4 }}>
+                    {isEN
+                      ? 'With direct communication to our team/driver, subject to driver availability. Immediate payment directly to the driver in cash or card via terminal.'
+                      : 'Con comunicación directa a nuestro equipo o chofer, sujeto a disponibilidad. Liquidación en el momento directamente con el chofer en efectivo o terminal bancaria.'}
+                  </Text>
+                </View>
+
+                <View style={{ width: '32%', borderWidth: 1, borderColor: '#e2e8f0', borderRadius: 8, padding: 10, backgroundColor: '#ffffff' }}>
+                  <Text style={{ fontSize: 15, fontFamily: 'Helvetica-Bold', color: '#b91c1c', marginBottom: 4 }}>No Show</Text>
+                  <Text style={{ fontSize: 8.2, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 4 }}>
+                    {isEN ? 'Lack of contact or payment' : 'Falta de comunicación o pago'}
+                  </Text>
+                  <Text style={{ fontSize: 7.5, color: '#475569', lineHeight: 1.4 }}>
+                    {isEN
+                      ? 'If after 10 min of tolerance there is no response or extension payment, the driver is authorized to leave and no refund will apply.'
+                      : 'Si tras los 10 min de tolerancia no hay respuesta ni pago de extensión, el operador estará autorizado a retirarse y no procederá ningún reembolso.'}
+                  </Text>
+                </View>
+              </View>
+
+              {/* NOTA DE EXTENSIONES */}
+              <Text style={{ fontSize: 7.3, color: '#64748b', lineHeight: 1.35, marginBottom: 14 }}>
+                {isEN
+                  ? 'Time extensions: Additional waiting charges do not guarantee unlimited waiting time; extensions depend on operator availability and subsequent schedules, and are non-accumulable as credit for other services.'
+                  : 'Extensiones de tiempo: El cobro por tiempo adicional no garantiza una espera ilimitada; depende de la disponibilidad del operador, la programación de los siguientes servicios y no es acumulable como crédito para otros servicios.'}
+              </Text>
+
+              {/* MODIFICACIONES Y CONFIRMACIÓN DE HORARIOS */}
+              <View wrap={false} style={{ borderWidth: 1, borderColor: '#e2e8f0', borderRadius: 8, padding: 12, marginBottom: 14, backgroundColor: '#ffffff' }}>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+                  <Text style={{ fontSize: 10.5, fontFamily: 'Helvetica-Bold', color: '#0f172a' }}>
+                    {isEN ? 'Schedule Modifications & Confirmation' : 'Modificaciones y Confirmación de Horarios'}
+                  </Text>
+                  <Text style={{ fontSize: 7.2, fontFamily: 'Helvetica-Bold', color: '#475569' }}>
+                    {isEN ? 'Transfers · Dinners · Golf · Nightlife' : 'Traslados · Cenas · Golf · Nightlife'}
+                  </Text>
+                </View>
+
+                <View style={{ flexDirection: 'row', marginBottom: 10 }}>
+                  <View style={{ width: '32%', marginRight: '2%', backgroundColor: '#f8fafc', borderRadius: 6, padding: 9 }}>
+                    <Text style={{ fontSize: 11, fontFamily: 'Helvetica-Bold', color: '#003f66', marginBottom: 3 }}>
+                      {isEN ? '72 hours' : '72 horas'}
+                    </Text>
+                    <Text style={{ fontSize: 7.4, color: '#475569', lineHeight: 1.35 }}>
+                      {isEN
+                        ? 'Minimum advance notice to request modifications to the originally reserved schedule.'
+                        : 'Anticipación mínima para solicitar cambios al horario originalmente reservado.'}
+                    </Text>
+                  </View>
+
+                  <View style={{ width: '32%', marginRight: '2%', backgroundColor: '#f8fafc', borderRadius: 6, padding: 9 }}>
+                    <Text style={{ fontSize: 11, fontFamily: 'Helvetica-Bold', color: '#003f66', marginBottom: 3 }}>
+                      {isEN ? '2 hours' : '2 horas'}
+                    </Text>
+                    <Text style={{ fontSize: 7.4, color: '#475569', lineHeight: 1.35 }}>
+                      {isEN
+                        ? 'Advance notice to confirm the final pick-up time for pending return services (waiting policy applies once confirmed).'
+                        : 'Anticipación para confirmar la hora definitiva en regresos pendientes por definir (al confirmarse aplica la política de espera).'}
+                    </Text>
+                  </View>
+
+                  <View style={{ width: '32%', backgroundColor: '#f8fafc', borderRadius: 6, padding: 9 }}>
+                    <Text style={{ fontSize: 11, fontFamily: 'Helvetica-Bold', color: '#003f66', marginBottom: 3 }}>
+                      1:00 – 2:00 a.m.
+                    </Text>
+                    <Text style={{ fontSize: 7.4, color: '#475569', lineHeight: 1.35 }}>
+                      {isEN
+                        ? 'Late-night services available with prior coordination and respecting these conditions.'
+                        : 'Servicios de madrugada disponibles con coordinación previa y respetando estas condiciones.'}
+                    </Text>
+                  </View>
+                </View>
+
+                <View style={{ flexDirection: 'row', borderTopWidth: 0.5, borderTopColor: '#e2e8f0', paddingTop: 8 }}>
+                  <View style={{ width: '32%', marginRight: '2%' }}>
+                    <Text style={{ fontSize: 7.3, color: '#475569', lineHeight: 1.35 }}>
+                      {isEN
+                        ? '• Once the pick-up time is confirmed, last-minute changes that delay the service again will not be accepted.'
+                        : '• Una vez confirmada la hora de recogida, no se aceptarán modificaciones de último momento que retrasen el servicio.'}
+                    </Text>
+                  </View>
+                  <View style={{ width: '32%', marginRight: '2%' }}>
+                    <Text style={{ fontSize: 7.3, color: '#475569', lineHeight: 1.35 }}>
+                      {isEN
+                        ? '• Changes requested with less than 2 hours notice are subject to availability and not guaranteed.'
+                        : '• Cambios solicitados con menos de 2 horas de anticipación quedan sujetos a disponibilidad y no están garantizados.'}
+                    </Text>
+                  </View>
+                  <View style={{ width: '32%' }}>
+                    <Text style={{ fontSize: 7.3, color: '#475569', lineHeight: 1.35 }}>
+                      {isEN
+                        ? '• Tolerance time starts counting from the last pick-up time confirmed and accepted by Ballard Tour Services.'
+                        : '• La tolerancia cuenta a partir de la última hora de recogida confirmada y aceptada por Ballard Tour Services.'}
+                    </Text>
+                  </View>
+                </View>
+              </View>
+
+              {/* FILA INFERIOR: PROCESO DE REEMBOLSOS Y TEMPORADA ALTA */}
+              <View wrap={false} style={{ flexDirection: 'row' }}>
+                <View style={{ width: '49%', marginRight: '2%', borderWidth: 1, borderColor: '#e2e8f0', borderRadius: 8, padding: 10, backgroundColor: '#ffffff' }}>
+                  <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 5 }}>
+                    <Text style={{ fontSize: 9, fontFamily: 'Helvetica-Bold', color: '#0f172a' }}>
+                      {isEN ? 'Refund Process' : 'Proceso de reembolsos'}
+                    </Text>
+                    <View style={{ backgroundColor: '#dbeafe', borderRadius: 8, paddingVertical: 2, paddingHorizontal: 7 }}>
+                      <Text style={{ fontSize: 6.8, fontFamily: 'Helvetica-Bold', color: '#1e40af' }}>
+                        {isEN ? '5 to 10 business days' : '5 a 10 días hábiles'}
+                      </Text>
+                    </View>
+                  </View>
+                  <Text style={{ fontSize: 7.6, color: '#475569', lineHeight: 1.4 }}>
+                    {isEN
+                      ? 'Approved refunds are issued within 5 to 10 business days. Card processing fees (approx. 4% to 5% by Stripe/PayPal) are non-refundable under any circumstance, as the payment processor does not return them.'
+                      : 'Los reembolsos aprobados se emiten en un plazo de 5 a 10 días hábiles. Las comisiones de procesamiento de tarjetas (aprox. 4% al 5% por Stripe/PayPal) no son reembolsables bajo ninguna circunstancia, ya que el procesador no las devuelve.'}
+                  </Text>
+                </View>
+
+                <View style={{ width: '49%', borderWidth: 1, borderColor: '#fed7aa', borderRadius: 8, padding: 10, backgroundColor: '#fff7ed' }}>
+                  <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 5 }}>
+                    <Text style={{ fontSize: 9, fontFamily: 'Helvetica-Bold', color: '#9a3412' }}>
+                      {isEN ? 'Peak Season' : 'Temporada Alta'}
+                    </Text>
+                    <Text style={{ fontSize: 6.8, fontFamily: 'Helvetica-Bold', color: '#9a3412' }}>
+                      {isEN ? 'Dec 15 – Jan 5 · Easter Week' : '15 Dic – 5 Ene · Semana Santa'}
+                    </Text>
+                  </View>
+                  <Text style={{ fontSize: 7.6, color: '#7c2d12', lineHeight: 1.4 }}>
+                    {isEN
+                      ? 'From December 15 to January 5 and Easter Week (Semana Santa), cancellations with less than 7 days advance notice are non-refundable.'
+                      : 'Durante el 15 de Diciembre al 5 de Enero y Semana Santa, las cancelaciones realizadas con menos de 7 días de anticipación no son reembolsables.'}
+                  </Text>
+                </View>
               </View>
             </View>
-
-            {/* POLÍTICA DE TIEMPOS DE ESPERA, TOLERANCIA Y CARGOS POR DEMORA */}
-            <View wrap={false} style={{ borderWidth: 1, borderColor: '#cbd5e1', padding: 10, marginBottom: 10, backgroundColor: '#ffffff' }}>
-              <Text style={{ fontSize: 9.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 4, textTransform: 'uppercase' }}>
-                {isEN ? 'Waiting Times, Tolerance & Delay Charges' : 'Tiempos de Espera, Tolerancia y Cargos por Demora'}
-              </Text>
-              <Text style={{ fontSize: 8, color: '#334155', marginBottom: 6 }}>
-                {isEN
-                  ? 'To guarantee the punctuality and availability of our vehicles, all services are subject to the following waiting times:'
-                  : 'Para garantizar la puntualidad y disponibilidad de nuestras unidades, todos los servicios están sujetos a los siguientes tiempos de espera:'}
-              </Text>
-              <Text style={{ fontSize: 8, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 2 }}>
-                {isEN ? '1. Scheduled pick-up services' : '1. Servicios con horario de recogida programado'}
-              </Text>
-              <Text style={{ fontSize: 7.8, color: '#334155', lineHeight: 1.35, marginBottom: 5 }}>
-                {isEN
-                  ? 'Once the confirmed pick-up time arrives, 10 minutes of tolerance are granted at no extra cost. After 10 minutes, if the client requests more waiting time, an additional charge of $15 USD per 10-minute block applies (subject to driver availability, direct communication with our team/driver, and immediate payment directly to the driver in cash or card via terminal).'
-                  : 'Una vez llegada la hora de recogida confirmada por el cliente, se otorgarán 10 minutos de tolerancia sin costo adicional. Si transcurridos los 10 minutos el cliente o la persona responsable solicita más tiempo de espera, se aplicará un cargo adicional de $15 USD por cada bloque de 10 minutos adicionales (sujeto a disponibilidad del operador, comunicación directa con nuestro equipo o chofer, y liquidación en el momento directamente con el chofer en efectivo o tarjeta bancaria en terminal).'}
-              </Text>
-              <Text style={{ fontSize: 8, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 2 }}>
-                {isEN ? '2. Lack of communication or payment' : '2. Falta de comunicación o pago'}
-              </Text>
-              <Text style={{ fontSize: 7.8, color: '#334155', lineHeight: 1.35, marginBottom: 5 }}>
-                {isEN
-                  ? 'If after 10 minutes of tolerance we receive no response or the extension payment is not made, the driver is authorized to leave the location. The service will be considered a No Show and no refund will apply.'
-                  : 'Si transcurridos los 10 minutos de tolerancia no recibimos respuesta del cliente o no se realiza el pago correspondiente por la extensión de espera, el operador estará autorizado a retirarse de la ubicación. En este caso, el servicio se considerará como No Show (no presentación), por lo que no procederá ningún reembolso.'}
-              </Text>
-              <Text style={{ fontSize: 8, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 2 }}>
-                {isEN ? '3. Time extensions' : '3. Extensiones de tiempo'}
-              </Text>
-              <Text style={{ fontSize: 7.8, color: '#334155', lineHeight: 1.35 }}>
-                {isEN
-                  ? 'Additional waiting charges do not guarantee unlimited waiting time; extensions depend on operator availability and subsequent schedules. Delay charges apply per 10-minute block and are non-accumulable as credit for other services.'
-                  : 'El cobro por tiempo adicional no garantiza una espera ilimitada. Cualquier extensión estará sujeta a la disponibilidad del operador y a la programación de los siguientes servicios. Los cargos por demora se aplican por cada bloque de 10 minutos adicionales y no son acumulables como crédito para otros servicios.'}
-              </Text>
-            </View>
-
-            {/* MODIFICACIONES Y CONFIRMACIÓN DE HORARIOS */}
-            <View wrap={false} style={{ borderWidth: 1, borderColor: '#cbd5e1', padding: 10, marginBottom: 10, backgroundColor: '#ffffff' }}>
-              <Text style={{ fontSize: 9.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 4, textTransform: 'uppercase' }}>
-                {isEN ? 'Schedule Modifications & Confirmation (Transfers, Dinners, Golf & Nightlife)' : 'Modificaciones y Confirmación de Horarios (Traslados, Cenas, Golf y Nightlife)'}
-              </Text>
-              <Text style={{ fontSize: 7.8, color: '#334155', lineHeight: 1.38, marginBottom: 5 }}>
-                {isEN
-                  ? 'Any modification to the originally reserved schedule must be requested at least 72 hours in advance. For services with a pending return time, we ask the client to confirm the final pick-up time at least 2 hours in advance. Once confirmed, it becomes the official pick-up time and our waiting time policy applies.'
-                  : 'Cualquier modificación en el horario originalmente reservado deberá solicitarse con un mínimo de 72 horas de anticipación, de acuerdo con nuestras políticas de reservación. En los servicios que tengan un horario de regreso pendiente por definir, solicitamos que el cliente confirme la hora definitiva con al menos 2 horas de anticipación respecto al horario de recogida deseado. Una vez confirmada la hora de regreso, esta quedará establecida como horario oficial de recogida y comenzará a aplicarse nuestra política de tiempos de espera.'}
-              </Text>
-              <View style={{ backgroundColor: '#f8fafc', borderWidth: 1, borderColor: '#e2e8f0', padding: 8 }}>
-                <Text style={{ fontSize: 7.8, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 3 }}>
-                  {isEN ? 'IMPORTANT:' : 'IMPORTANTE:'}
-                </Text>
-                <Text style={{ fontSize: 7.5, color: '#334155', lineHeight: 1.35 }}>
-                  {isEN
-                    ? '• Once the pick-up time is confirmed, last-minute changes that delay the service again will not be accepted.\n• If a confirmed time is requested to be changed with less than 2 hours notice, it is subject to availability and not guaranteed.\n• Tolerance time starts counting from the last pick-up time confirmed and accepted by Ballard Tour Services.\n• We have no issue performing services ending late at night, even at 1:00 or 2:00 a.m., provided the schedule was coordinated in advance and conditions are respected.'
-                    : '• Una vez confirmada la hora de recogida, no se aceptarán modificaciones de último momento que impliquen retrasar nuevamente el servicio.\n• Si el cliente confirma una hora y posteriormente solicita cambiarla cuando falte menos de 2 horas, la solicitud estará sujeta a disponibilidad y no estará garantizada.\n• El tiempo de tolerancia comenzará a contar a partir de la última hora de recogida confirmada y aceptada por Ballard Tour Services.\n• No tenemos inconveniente en realizar servicios que finalicen durante la madrugada, incluso a la 1:00 o 2:00 a. m., siempre que el horario haya sido coordinado previamente y se respeten las condiciones establecidas.'}
-                </Text>
-              </View>
-            </View>
-
-            {/* ASIGNACIÓN DE VEHÍCULOS (SUV) */}
-            <View wrap={false} style={{ borderWidth: 1, borderColor: '#cbd5e1', padding: 10, marginBottom: 10, backgroundColor: '#ffffff' }}>
-              <Text style={{ fontSize: 9.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 4, textTransform: 'uppercase' }}>
-                {isEN ? 'Vehicle Assignment (SUV)' : 'Asignación de Vehículos (SUV)'}
-              </Text>
-              <Text style={{ fontSize: 7.8, color: '#334155', lineHeight: 1.38, textAlign: 'justify' }}>
-                {isEN
-                  ? 'When booking an SUV vehicle, assignment is made by vehicle category rather than a specific make or model. Therefore, we cannot guarantee whether the assigned unit will be a Chevrolet Suburban or a Ford Expedition; either model may be provided depending on operational availability, always maintaining the same level of comfort, capacity, and service quality.'
-                  : 'Al reservar un servicio en vehículo tipo SUV, la asignación se realiza por categoría y no por marca o modelo específico. Por lo tanto, no se garantiza si la unidad asignada será Chevrolet Suburban o Ford Expedition; cualquiera de los dos modelos podrá ser proporcionado según disponibilidad operativa, manteniendo siempre el mismo nivel de comodidad, capacidad y calidad de servicio.'}
-              </Text>
-            </View>
-
-            {/* PROCESO DE REEMBOLSOS Y TEMPORADA ALTA */}
-            <View wrap={false} style={{ borderWidth: 1, borderColor: '#cbd5e1', padding: 10, backgroundColor: '#f8fafc' }}>
-              <Text style={{ fontSize: 9.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 4, textTransform: 'uppercase' }}>
-                {isEN ? 'Refund Process & Peak Season' : 'Proceso de Reembolsos y Temporada Alta'}
-              </Text>
-              <Text style={{ fontSize: 7.8, color: '#334155', lineHeight: 1.38, marginBottom: 5 }}>
-                {isEN
-                  ? 'Approved refunds are issued within 5 to 10 business days. Important: Card processing fees (approx. 4% to 5% by Stripe/PayPal) are non-refundable under any circumstance, as the payment processor does not return them.'
-                  : 'Los reembolsos aprobados se emiten en un plazo de 5 a 10 días hábiles. Importante: Las comisiones de procesamiento de tarjetas (aprox. 4% al 5% por Stripe/PayPal) no son reembolsables bajo ninguna circunstancia, ya que el procesador no las devuelve.'}
-              </Text>
-              <Text style={{ fontSize: 8, fontFamily: 'Helvetica-Bold', color: '#0f172a' }}>
-                {isEN
-                  ? 'Peak Season Note: From December 15 to January 5 and Easter Week (Semana Santa), cancellations with less than 7 days advance notice are non-refundable.'
-                  : 'Nota de Temporada Alta: Durante el 15 de Diciembre al 5 de Enero y Semana Santa, las cancelaciones con menos de 7 días de anticipación no son reembolsables.'}
-              </Text>
-            </View>
-          </View>
+          </>
         ) : null}
 
         {/* HOJA EXTRA: FOTOS DE SUV (EXTERIOR E INTERIOR) */}
