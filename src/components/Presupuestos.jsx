@@ -586,6 +586,18 @@ const PresupuestoPDFDocument = ({ cotizacion, idioma, formatearMetodoPago, logoS
               </View>
             </View>
 
+            {/* ASIGNACIÓN DE VEHÍCULOS (SUV) */}
+            <View wrap={false} style={{ borderWidth: 1, borderColor: '#cbd5e1', padding: 10, marginBottom: 10, backgroundColor: '#ffffff' }}>
+              <Text style={{ fontSize: 9.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 4, textTransform: 'uppercase' }}>
+                {isEN ? 'Vehicle Assignment (SUV)' : 'Asignación de Vehículos (SUV)'}
+              </Text>
+              <Text style={{ fontSize: 7.8, color: '#334155', lineHeight: 1.38, textAlign: 'justify' }}>
+                {isEN
+                  ? 'When booking an SUV vehicle, assignment is made by vehicle category rather than a specific make or model. Therefore, we cannot guarantee whether the assigned unit will be a Chevrolet Suburban or a Ford Expedition; either model may be provided depending on operational availability, always maintaining the same level of comfort, capacity, and service quality.'
+                  : 'Al reservar un servicio en vehículo tipo SUV, la asignación se realiza por categoría y no por marca o modelo específico. Por lo tanto, no se garantiza si la unidad asignada será Chevrolet Suburban o Ford Expedition; cualquiera de los dos modelos podrá ser proporcionado según disponibilidad operativa, manteniendo siempre el mismo nivel de comodidad, capacidad y calidad de servicio.'}
+              </Text>
+            </View>
+
             {/* PROCESO DE REEMBOLSOS Y TEMPORADA ALTA */}
             <View wrap={false} style={{ borderWidth: 1, borderColor: '#cbd5e1', padding: 10, backgroundColor: '#f8fafc' }}>
               <Text style={{ fontSize: 9.5, fontFamily: 'Helvetica-Bold', color: '#0f172a', marginBottom: 4, textTransform: 'uppercase' }}>
@@ -4356,8 +4368,8 @@ CREATE POLICY "Permitir todo en presupuestos" ON public.presupuestos FOR ALL USI
                       </h3>
                       <p style={{ margin: '0 0 8px 0' }}>
                         {idioma === 'EN'
-                          ? 'Includes Individual Transfers (1–6 pax), Group Transfers (7–15 pax), Canceled/Delayed Flights, Weather, Waiting Times ($15 USD / 10 min after tolerance), Schedule Modifications (72h / 2h confirmation), Refunds (5–10 business days), and Peak Season.'
-                          : 'Incluye tablas de Traslados Individuales (1 a 6 pax) y Grupales (7 a 15 pax), Vuelos Cancelados/Retrasados, Clima, Tiempos de Espera ($15 USD c/10 min), Modificaciones de Horario (72h / confirmación 2h), Proceso de Reembolsos y Temporada Alta.'}
+                          ? 'Includes Individual Transfers (1–6 pax), Group Transfers (7–15 pax), Canceled/Delayed Flights, Weather, Waiting Times ($15 USD / 10 min after tolerance), Schedule Modifications (72h / 2h confirmation), SUV Vehicle Assignment (Suburban/Expedition not guaranteed), Refunds (5–10 business days), and Peak Season.'
+                          : 'Incluye tablas de Traslados Individuales (1 a 6 pax) y Grupales (7 a 15 pax), Vuelos Cancelados/Retrasados, Clima, Tiempos de Espera ($15 USD c/10 min), Modificaciones de Horario (72h / confirmación 2h), Asignación de Vehículos SUV (Suburban/Expedition no garantizado), Proceso de Reembolsos y Temporada Alta.'}
                       </p>
                       <div style={{ textAlign: 'right', fontSize: '11px', fontWeight: 'bold', color: '#0f172a' }}>
                         {idioma === 'EN' ? 'Page 2 (Auto-numbered in PDF)' : 'Página 2 (Numeración automática en PDF)'}
